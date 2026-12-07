@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "index"
-version: 1.11
+version: 1.31
 last-modified: 2026-12-08
 ---
 
@@ -171,36 +171,55 @@ last-modified: 2026-12-08
 
 ## 📥 Raw Ideas (`raw-sources/ideas/`)
 
-> Immutable raw sources organized by category. Each entry carries `version: 1.0` and `last-modified: 2026-12-08` in frontmatter.
+> Immutable raw sources organized by category. Each entry preserves its original Notion/seed date (`date-written` in frontmatter when known) alongside `version: 1.0` and `last-modified: 2026-12-08`.
 
-| Raw Idea | Category | Status | Linked Wiki Page |
-|----------|----------|--------|------------------|
-| [Civil Ser-vant](../../raw-sources/ideas/anime-series/Civil-Ser-vant.md) | `anime-series` | Ingested (has extra raw seeds: Sir C, Gunner, Loo, vision trade-off) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
-| [NF Hope: The Legend Agent](../../raw-sources/ideas/anime-series/NF-Hope.md) | `anime-series` | 🆕 Pending Dedicated Page (007 universe) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
-| [ODD SEVEN](../../raw-sources/ideas/anime-series/ODD-SEVEN.md) | `anime-series` | Ingested (restores P1–P7 notes) | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
-| [Phantom Light Force](../../raw-sources/ideas/anime-series/Phantom-Light-Force.md) | `anime-series` | Ingested | [Phantom Light Force](stories/anime-series/Lvl-3-Power/ideas/Phantom-Light-Force.md) |
-| [The Red Gold Card](../../raw-sources/ideas/anime-series/The-Red-Gold-Card.md) | `anime-series` | 🆕 Pending Ingest | Possible tie-in: [Lvl 3 Power](stories/anime-series/Lvl-3-Power/index.md) |
-| [EXPECT 0](../../raw-sources/ideas/characters/EXPECT-0.md) | `characters` | Ingested | [EXPECT 0](stories/anime-series/Civil-Ser-vant/characters/EXPECT-0.md) |
-| [Gunner](../../raw-sources/ideas/characters/Gunner.md) | `characters` | 🆕 Pending Ingest | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
-| [Steel Bar King](../../raw-sources/ideas/characters/Steel-Bar-King.md) | `characters` | Ingested | [Steel Bar King](stories/movies/Universal-Saga/characters/Steel-Bar-King.md) |
-| [White Bandit](../../raw-sources/ideas/characters/White-Bandit.md) | `characters` | Ingested | [White Bandit](stories/movies/Universal-Saga/characters/White-Bandit.md) |
-| [The System Rogue](../../raw-sources/ideas/characters/The-System-Rogue.md) | `characters` | 🆕 Pending Ingest | Possible fit: [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [007 Spy Continue](stories/movies/007-Spy/index.md) |
-| [Burning Punches and Frozen Kicks](../../raw-sources/ideas/movies/Burning-Punches-and-Frozen-Kicks.md) | `movies` | Ingested (`index.md` v1.1 synced from `assets/2c3d1/`) | [Burning Punches and Frozen Kicks](stories/movies/Burning-Punches-and-Frozen-Kicks/index.md) |
-| [God and Demon Within](../../raw-sources/ideas/movies/God-and-Demon-Within.md) | `movies` | Seed in wiki (has un-ingested Banaras ghat scene & lore) | [God and Demon Within](ideas/God-and-Demon-Within.md) |
-| [Marraige Hai Humse](../../raw-sources/ideas/movies/Marraige-Hai-Humse.md) | `movies` | Ingested | [Marraige Hai Humse](ideas/Marraige-Hai-Humse.md) |
-| [Orangutan Tiger](../../raw-sources/ideas/movies/Orangutan-Tiger.md) | `movies` | Ingested (restores full plot) | [Orangutan Tiger](stories/movies/Orangutan-Tiger/index.md) |
-| [Saga: Stand Alone](../../raw-sources/ideas/movies/Saga-Stand-Alone.md) | `movies` | Ingested (+ Tim Berners-Lee motif) | [Saga: Stand Alone](stories/movies/Universal-Saga/ideas/Saga-Stand-Alone.md) |
-| [Universal Saga](../../raw-sources/ideas/movies/Universal-Saga.md) | `movies` | Ingested | [Universal Saga](stories/movies/Universal-Saga/index.md) |
-| [8 Bit Wedding](../../raw-sources/ideas/short-films/8-Bit-Wedding.md) | `short-films` | Ingested | [8 Bit Wedding](stories/short-films/8-Bit-Wedding.md) |
-| [Love Stop](../../raw-sources/ideas/short-films/Love-Stop.md) | `short-films` | 🆕 Pending Ingest | — |
-| [MI: Bumble Date](../../raw-sources/ideas/short-films/MI-Bumble-Date.md) | `short-films` | Ingested | [Mi: Bumble Date](ideas/mi-bumble-date.md) |
-| [Temple of the Fallen Hearts](../../raw-sources/ideas/short-films/Temple-of-the-Fallen-Hearts.md) | `short-films` | Ingested (stub) | [Temple of the Fallen Hearts](stories/short-films/Temple-of-the-Fallen-Hearts.md) |
-| [Neural Video](../../raw-sources/ideas/speculative/Neural-Video.md) | `speculative` | Dream seed for Buffering | [Buffering](stories/speculative/Buffering/index.md) |
-| [The Good Sleeper](../../raw-sources/ideas/speculative/The-Good-Sleeper.md) | `speculative` | 🆕 Pending Ingest | — |
-| [Black Box: 12 AGI Futures](../../raw-sources/ideas/story-material/Black-Box-12-AGI-Futures.md) | `story-material` | 🆕 Pending Integration | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [Heuristic](stories/speculative/Heuristic/index.md) |
-| [Come & Go — Soundtrack Ref](../../raw-sources/ideas/story-material/ODD-SEVEN-Come-And-Go-Inspiration.md) | `story-material` | Linked Reference | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
-| [Shoshinsha: Realm of Shads](../../raw-sources/ideas/world/Shoshinsha-Realm-of-Shads.md) | `world` | Ingested | [Realm of Shads](world/Realm-of-Shads.md) |
+| Raw Idea | Category | Seed Date | Status | Linked Wiki Page |
+|----------|----------|-----------|--------|------------------|
+| [Civil Ser-vant](../../raw-sources/ideas/anime-series/Civil-Ser-vant.md) | `anime-series` | 2023-06-20 *(+2025-07-06)* | Ingested (extra seeds: Sir C, Gunner, Loo, vision trade-off) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Cyberpunk: Haunting Spirits](../../raw-sources/ideas/anime-series/Cyberpunk-Haunting-Spirits.md) | `anime-series` | 2025-08-17 | Ingested | [Cyberpunk Haunting Spirits](stories/anime-series/Civil-Ser-vant/ideas/Cyberpunk-Haunting-Spirits.md) |
+| [Grandmasters Watching Hiraku](../../raw-sources/ideas/anime-series/Grandmasters-Watching-Hiraku.md) | `anime-series` | 2023-09-18 | Ingested (stub + `.webm` clip observed) | [Grandmasters Watching Hiraku](stories/anime-series/Lvl-3-Power/ideas/Grandmasters-Watching-Hiraku.md) |
+| [Lvl 3 Power](../../raw-sources/ideas/anime-series/Lvl-3-Power.md) | `anime-series` | 2023-09-23 | Ingested (master roster + 6 YT links + `assets/lvl3/`) | [Lvl 3 Power](stories/anime-series/Lvl-3-Power/index.md) |
+| [Lvl 3 Power — Climax](../../raw-sources/ideas/anime-series/Lvl-3-Power-Climax.md) | `anime-series` | 2023-09-23 | 🆕 Pending Ingest (climax beat) | [Lvl 3 Power](stories/anime-series/Lvl-3-Power/index.md) |
+| [NF Hope: The Legend Agent](../../raw-sources/ideas/anime-series/NF-Hope.md) | `anime-series` | 2023-04-06 | 🆕 Pending Dedicated Page (007 universe) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [ODD SEVEN](../../raw-sources/ideas/anime-series/ODD-SEVEN.md) | `anime-series` | 2022-07-17 | Ingested (restores P1–P7 notes) | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
+| [Phantom Light Force](../../raw-sources/ideas/anime-series/Phantom-Light-Force.md) | `anime-series` | 2022-08-27 | Ingested | [Phantom Light Force](stories/anime-series/Lvl-3-Power/ideas/Phantom-Light-Force.md) |
+| [The Red Gold Card](../../raw-sources/ideas/anime-series/The-Red-Gold-Card.md) | `anime-series` | — | 🆕 Pending Ingest | Possible tie-in: [Lvl 3 Power](stories/anime-series/Lvl-3-Power/index.md) |
+| [EXPECT 0](../../raw-sources/ideas/characters/EXPECT-0.md) | `characters` | 2022-12-25 | Ingested | [EXPECT 0](stories/anime-series/Civil-Ser-vant/characters/EXPECT-0.md) |
+| [Gunner](../../raw-sources/ideas/characters/Gunner.md) | `characters` | — | 🆕 Pending Ingest | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Poor Cleaner](../../raw-sources/ideas/characters/Poor-Cleaner.md) | `characters` | 2025-12-26 | Ingested | [Poor Cleaner](stories/movies/007-Spy/characters/Poor-Cleaner.md) |
+| [Steel Bar King](../../raw-sources/ideas/characters/Steel-Bar-King.md) | `characters` | 2023-06-20 | Ingested | [Steel Bar King](stories/movies/Universal-Saga/characters/Steel-Bar-King.md) |
+| [White Bandit](../../raw-sources/ideas/characters/White-Bandit.md) | `characters` | — | Ingested | [White Bandit](stories/movies/Universal-Saga/characters/White-Bandit.md) |
+| [The System Rogue](../../raw-sources/ideas/characters/The-System-Rogue.md) | `characters` | 2023-04-06 | 🆕 Pending Ingest | Possible fit: [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [007: Spy Continue](../../raw-sources/ideas/movies/007-Spy-Continue.md) | `movies` | 2025-12-01 | Ingested | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Amarta](../../raw-sources/ideas/movies/Amarta.md) | `movies` | 2025-12-29 | Ingested | [Amarta](stories/movies/Amarta/index.md) |
+| [Burning Punches and Frozen Kicks](../../raw-sources/ideas/movies/Burning-Punches-and-Frozen-Kicks.md) | `movies` | 2023-03-26 | Ingested (`index.md` v1.1 synced from `assets/2c3d1/`) | [Burning Punches and Frozen Kicks](stories/movies/Burning-Punches-and-Frozen-Kicks/index.md) |
+| [Crazzy Punjaban](../../raw-sources/ideas/movies/Crazzy-Punjaban.md) | `movies` | 2025-07-04 | Ingested (restores full synopsis & cosmic rules) | [Crazzy Punjaban](stories/movies/Crazzy-Punjaban/index.md) |
+| [DRIFT-LANDERS](../../raw-sources/ideas/movies/DRIFT-LANDERS.md) | `movies` | 2025-11-03 | Ingested (restores 12 YT links + 9 `.webm` clips) | [DRIFT-LANDERS](stories/movies/DRIFT-LANDERS/index.md) |
+| [God and Demon Within](../../raw-sources/ideas/movies/God-and-Demon-Within.md) | `movies` | 2023-07-23 | Seed in wiki (has un-ingested Banaras ghat scene & lore) | [God and Demon Within](ideas/God-and-Demon-Within.md) |
+| [Marraige Hai Humse](../../raw-sources/ideas/movies/Marraige-Hai-Humse.md) | `movies` | — | Ingested | [Marraige Hai Humse](ideas/Marraige-Hai-Humse.md) |
+| [My Life in Basketball](../../raw-sources/ideas/movies/My-Life-in-Basketball.md) | `movies` | 2023-11-23 | 🆕 Pending Ingest (title seed) | — |
+| [Orangutan Tiger](../../raw-sources/ideas/movies/Orangutan-Tiger.md) | `movies` | — | Ingested (restores full plot) | [Orangutan Tiger](stories/movies/Orangutan-Tiger/index.md) |
+| [Saga: Stand Alone](../../raw-sources/ideas/movies/Saga-Stand-Alone.md) | `movies` | — | Ingested (+ Tim Berners-Lee motif) | [Saga: Stand Alone](stories/movies/Universal-Saga/ideas/Saga-Stand-Alone.md) |
+| [The Rift Series](../../raw-sources/ideas/movies/The-Rift-Series.md) | `movies` | 2025-08-17 | Ingested (original 3-part seed) | [The Rift Series](stories/movies/The-Rift-Series/index.md) |
+| [Train Talktime](../../raw-sources/ideas/movies/Train-Talktime.md) | `movies` | 2025-12-03 | Ingested | [Train Talktime](stories/movies/Train-Talktime/index.md) |
+| [Universal Saga](../../raw-sources/ideas/movies/Universal-Saga.md) | `movies` | 2023-04-21 | Ingested | [Universal Saga](stories/movies/Universal-Saga/index.md) |
+| [Vyapar](../../raw-sources/ideas/movies/Vyapar.md) | `movies` | 2025-10-21 | Ingested (restores chant, YT link, `.3gp`/`.webm` refs) | [Vyapar](stories/movies/Vyapar/index.md) |
+| [8 Bit Wedding](../../raw-sources/ideas/short-films/8-Bit-Wedding.md) | `short-films` | 2025-11-03 | Ingested | [8 Bit Wedding](stories/short-films/8-Bit-Wedding.md) |
+| [Gumsum Puppet](../../raw-sources/ideas/short-films/Gumsum-Puppet.md) | `short-films` | 2025-12-29 | Ingested (restores **Saheli** & joint-shatter climax) | [Gumsum Puppet](stories/short-films/Gumsum-Puppet/index.md) |
+| [Love Stop](../../raw-sources/ideas/short-films/Love-Stop.md) | `short-films` | — | 🆕 Pending Ingest | — |
+| [MI: Bumble Date](../../raw-sources/ideas/short-films/MI-Bumble-Date.md) | `short-films` | — | Ingested | [Mi: Bumble Date](ideas/mi-bumble-date.md) |
+| [Temple of the Fallen Hearts](../../raw-sources/ideas/short-films/Temple-of-the-Fallen-Hearts.md) | `short-films` | 2022-09-27 | Ingested (stub) | [Temple of the Fallen Hearts](stories/short-films/Temple-of-the-Fallen-Hearts.md) |
+| [The Buried Gold](../../raw-sources/ideas/short-films/The-Buried-Gold.md) | `short-films` | 2025-10-25 | Ingested | [The Buried Gold](stories/short-films/The-Buried-Gold/index.md) |
+| [The Infinite Win](../../raw-sources/ideas/short-films/The-Infinite-Win.md) | `short-films` | 2025-10-25 | Ingested | [The Infinite Win](stories/short-films/The-Infinite-Win/index.md) |
+| [The Lost Cafe](../../raw-sources/ideas/short-films/The-Lost-Cafe.md) | `short-films` | 2025-10-13 | Ingested (early raw seed + *Darmiyaan* inspo) | [The Lost Cafe](stories/short-films/The-Lost-Cafe/index.md) |
+| [Neural Video](../../raw-sources/ideas/speculative/Neural-Video.md) | `speculative` | — | Dream seed for Buffering | [Buffering](stories/speculative/Buffering/index.md) |
+| [Only Her](../../raw-sources/ideas/speculative/Only-Her.md) | `speculative` | 2023-11-20 | 🆕 Pending Ingest | Thematic parallel: [Gumsum Puppet](stories/short-films/Gumsum-Puppet/index.md) |
+| [The Good Sleeper](../../raw-sources/ideas/speculative/The-Good-Sleeper.md) | `speculative` | — | 🆕 Pending Ingest | — |
+| [When I Was Left at Pluto](../../raw-sources/ideas/speculative/When-I-Was-Left-at-Pluto.md) | `speculative` | 2025-08-23 | 🆕 Pending Ingest (title seed) | — |
+| [Black Box: 12 AGI Futures](../../raw-sources/ideas/story-material/Black-Box-12-AGI-Futures.md) | `story-material` | — | 🆕 Pending Integration | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [Heuristic](stories/speculative/Heuristic/index.md) |
+| [Come & Go — Soundtrack Ref](../../raw-sources/ideas/story-material/ODD-SEVEN-Come-And-Go-Inspiration.md) | `story-material` | — | Linked Reference | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
+| [Shoshinsha: Realm of Shads](../../raw-sources/ideas/world/Shoshinsha-Realm-of-Shads.md) | `world` | 2022-06-22 | Ingested | [Realm of Shads](world/Realm-of-Shads.md) |
 
 ---
 
-*Last updated: 2026-12-08 | Wiki v1.11 | Total wiki pages: 148 | Raw idea files: 25*
+*Last updated: 2026-12-08 | Wiki v1.31 | Total wiki pages: 148 | Raw idea files: 44*

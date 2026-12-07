@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "log"
-version: 1.11
+version: 1.31
 last-modified: 2026-12-08
 ---
 
@@ -271,3 +271,203 @@ last-modified: 2026-12-08
 **Versioning & catalog updates:**
 - `story-wiki/content/index.md` — bumped `version: 1.10 → 1.11`, added `8 Bit Wedding` to Raw Ideas table (25 raw idea files).
 - `story-wiki/content/log.md` — bumped `version: 1.10 → 1.11`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Poor Cleaner Character Idea (007 Universe)
+
+**Action:** Added `raw-sources/ideas/characters/Poor-Cleaner.md` (dated 2025-12-26; `version: 1.0`, `last-modified: 2026-12-08`), matching `stories/movies/007-Spy/characters/Poor-Cleaner.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.11 → 1.12`, added `Poor Cleaner` to Raw Ideas table (26 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.11 → 1.12`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Train Talktime Raw Note
+
+**Action:** Added `raw-sources/ideas/movies/Train-Talktime.md` (dated 2025-12-03; `version: 1.0`, `last-modified: 2026-12-08`), matching `stories/movies/Train-Talktime/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.12 → 1.13`, added `Train Talktime` to Raw Ideas table (27 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.12 → 1.13`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | DRIFT-LANDERS Raw Sequence Map & Video Refs
+
+**Action:** Added `raw-sources/ideas/movies/DRIFT-LANDERS.md` (dated 2025-11-03; `version: 1.0`, `last-modified: 2026-12-08`), preserving all 12 YouTube Shorts references and mapping the 9 local `.webm` reference clips in `assets/drift-landers/` to `stories/movies/DRIFT-LANDERS/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.13 → 1.14`, added `DRIFT-LANDERS` to Raw Ideas table (28 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.13 → 1.14`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | The Infinite Win Raw Note
+
+**Action:** Added `raw-sources/ideas/short-films/The-Infinite-Win.md` (dated 2025-10-25; `version: 1.0`, `last-modified: 2026-12-08`), matching `stories/short-films/The-Infinite-Win/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.14 → 1.15`, added `The Infinite Win` to Raw Ideas table (29 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.14 → 1.15`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | The Buried Gold Raw Note
+
+**Action:** Added `raw-sources/ideas/short-films/The-Buried-Gold.md` (dated 2025-10-25; `version: 1.0`, `last-modified: 2026-12-08`), matching `stories/short-films/The-Buried-Gold/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.15 → 1.16`, added `The Buried Gold` to Raw Ideas table (30 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.15 → 1.16`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | The Lost Cafe Raw Seed & Darmiyaan Motif
+
+**Action:** Added `raw-sources/ideas/short-films/The-Lost-Cafe.md` (dated 2025-10-13; `version: 1.0`, `last-modified: 2026-12-08`), preserving the original alternate-reality dream premise, tantra glitch note, and *Darmiyaan* thematic reference (without storing full third-party lyrics) linked to `stories/short-films/The-Lost-Cafe/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.16 → 1.17`, added `The Lost Cafe` to Raw Ideas table (31 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.16 → 1.17`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | When I Was Left at Pluto (Title Seed)
+
+**Action:** Added `raw-sources/ideas/speculative/When-I-Was-Left-at-Pluto.md` (dated 2025-08-23; `version: 1.0`, `last-modified: 2026-12-08`), a new speculative sci-fi isolation title seed.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.17 → 1.18`, added `When I Was Left at Pluto` to Raw Ideas table (32 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.17 → 1.18`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Crazzy Punjaban Full Raw Synopsis
+
+**Action:** Added `raw-sources/ideas/movies/Crazzy-Punjaban.md` (dated 2025-07-04; `version: 1.0`, `last-modified: 2026-12-08`), restoring the complete split-soul, *toona totka* diversion, 2000s/1990s dream-link, and Dr. Tantric notes for `stories/movies/Crazzy-Punjaban/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.18 → 1.19`, added `Crazzy Punjaban` to Raw Ideas table (33 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.18 → 1.19`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Gumsum Puppet Full Raw Note
+
+**Action:** Added `raw-sources/ideas/short-films/Gumsum-Puppet.md` (dated 2025-12-29; `version: 1.0`, `last-modified: 2026-12-08`), preserving the full puppet-maker note (**Saheli**, museum-theatre downfall, dance-swing joint fracture, and Indian stage aesthetics) linked to `stories/short-films/Gumsum-Puppet/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.19 → 1.20`, added `Gumsum Puppet` to Raw Ideas table (34 raw idea files).
+- `story-wiki/content/log.md` — bumped `version: 1.19 → 1.20`, appended this entry.
+
+---
+
+## [2026-12-08] metadata-sync | Preserve Original Seed Dates in Index
+
+**Action:** Audited `date-written` across all 34 `raw-sources/ideas/` files and `stories-index.json`, and added a `Seed Date` column to the `Raw Ideas` catalog table in `index.md` (preserving all known original Notion dates from 2022–2025 alongside `last-modified: 2026-12-08`, while leaving `raw-sources/` files immutable).
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.20 → 1.21`, added `Seed Date` column to Raw Ideas table (including `2023-04-06` cross-checked from `stories-index.json` for `NF Hope`).
+- `story-wiki/content/log.md` — bumped `version: 1.20 → 1.21`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Amarta Raw Note
+
+**Action:** Added `raw-sources/ideas/movies/Amarta.md` (dated 2025-12-29; `version: 1.0`, `last-modified: 2026-12-08`), matching `stories/movies/Amarta/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.21 → 1.22`, added `Amarta` to Raw Ideas table (35 raw idea files, Seed Date `2025-12-29`).
+- `story-wiki/content/log.md` — bumped `version: 1.21 → 1.22`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Vyapar Raw Note & Maalik Reveal Assets
+
+**Action:** Added `raw-sources/ideas/movies/Vyapar.md` (dated 2025-10-21; `version: 1.0`, `last-modified: 2026-12-08`), preserving the suspense chant, YouTube link, and `assets/vyapar/` references (`vyapar.3gp`, `The reveal of maalik.webm`) linked to `stories/movies/Vyapar/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.22 → 1.23`, added `Vyapar` to Raw Ideas table (36 raw idea files, Seed Date `2025-10-21`).
+- `story-wiki/content/log.md` — bumped `version: 1.22 → 1.23`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | The Rift Series Original Seed
+
+**Action:** Added `raw-sources/ideas/movies/The-Rift-Series.md` (dated 2025-08-17; `version: 1.0`, `last-modified: 2026-12-08`), preserving the original 3-part relational rifts seed behind `stories/movies/The-Rift-Series/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.23 → 1.24`, added `The Rift Series` to Raw Ideas table (37 raw idea files, Seed Date `2025-08-17`).
+- `story-wiki/content/log.md` — bumped `version: 1.23 → 1.24`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Cyberpunk: Haunting Spirits Raw Seed
+
+**Action:** Added `raw-sources/ideas/anime-series/Cyberpunk-Haunting-Spirits.md` (dated 2025-08-17; `version: 1.0`, `last-modified: 2026-12-08`), preserving the original bio-interface hacking / *Avatar* spirits faction seed behind `stories/anime-series/Civil-Ser-vant/ideas/Cyberpunk-Haunting-Spirits.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.24 → 1.25`, added `Cyberpunk: Haunting Spirits` to Raw Ideas table (38 raw idea files, Seed Date `2025-08-17`).
+- `story-wiki/content/log.md` — bumped `version: 1.24 → 1.25`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | My Life in Basketball (Title Seed)
+
+**Action:** Added `raw-sources/ideas/movies/My-Life-in-Basketball.md` (dated 2023-11-23; `version: 1.0`, `last-modified: 2026-12-08`), a new sports/coming-of-age drama title seed.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.25 → 1.26`, added `My Life in Basketball` to Raw Ideas table (39 raw idea files, Seed Date `2023-11-23`).
+- `story-wiki/content/log.md` — bumped `version: 1.25 → 1.26`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Only Her (Speculative AI Thriller Seed)
+
+**Action:** Added `raw-sources/ideas/speculative/Only-Her.md` (dated 2023-11-20; `version: 1.0`, `last-modified: 2026-12-08`), a darker/destructive *Her*-inspired psychotic AI-obsession thriller concept.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.26 → 1.27`, added `Only Her` to Raw Ideas table (40 raw idea files, Seed Date `2023-11-20`).
+- `story-wiki/content/log.md` — bumped `version: 1.26 → 1.27`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Lvl 3 Power Climax Note (Diamond Queen vs. King of Spades)
+
+**Action:** Added `raw-sources/ideas/anime-series/Lvl-3-Power-Climax.md` (dated 2023-09-23; `version: 1.0`, `last-modified: 2026-12-08`), preserving the Adele *Skyfall*–inspired ceremonial hall wait and Diamond Queen (Illusionist) vs. King of Spades domain-expansion climax beat for `Lvl 3 Power`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.27 → 1.28`, added `Lvl 3 Power — Climax` to Raw Ideas table (41 raw idea files, Seed Date `2023-09-23`).
+- `story-wiki/content/log.md` — bumped `version: 1.27 → 1.28`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Grandmasters Watching Hiraku Raw Seed & Clip
+
+**Action:** Added `raw-sources/ideas/anime-series/Grandmasters-Watching-Hiraku.md` (dated 2023-09-18; `version: 1.0`, `last-modified: 2026-12-08`), linking the 2022 World Blitz Championship `.webm` clip in `assets/lvl3/` to `stories/anime-series/Lvl-3-Power/ideas/Grandmasters-Watching-Hiraku.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.28 → 1.29`, added `Grandmasters Watching Hiraku` to Raw Ideas table (42 raw idea files, Seed Date `2023-09-18`).
+- `story-wiki/content/log.md` — bumped `version: 1.28 → 1.29`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | 007: Spy Continue Raw Note
+
+**Action:** Added `raw-sources/ideas/movies/007-Spy-Continue.md` (dated 2025-12-01; `version: 1.0`, `last-modified: 2026-12-08`), preserving the full RAW / Blind Superior / Zafar / Villain Pawha & Daughter / parking-garage chase brief for `stories/movies/007-Spy/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.29 → 1.30`, added `007: Spy Continue` to Raw Ideas table (43 raw idea files, Seed Date `2025-12-01`).
+- `story-wiki/content/log.md` — bumped `version: 1.29 → 1.30`, appended this entry.
+
+---
+
+## [2026-12-08] raw-intake | Lvl 3 Power Master Raw Roster & Assets
+
+**Action:** Added `raw-sources/ideas/anime-series/Lvl-3-Power.md` (dated 2023-09-23; `version: 1.0`, `last-modified: 2026-12-08`), preserving the full 52-card character/power-level roster, all 6 YouTube links, and `assets/lvl3/` video/image references linked to `stories/anime-series/Lvl-3-Power/index.md`.
+
+**Versioning & catalog updates:**
+- `story-wiki/content/index.md` — bumped `version: 1.30 → 1.31`, added `Lvl 3 Power` to Raw Ideas table (44 raw idea files, Seed Date `2023-09-23`).
+- `story-wiki/content/log.md` — bumped `version: 1.30 → 1.31`, appended this entry.

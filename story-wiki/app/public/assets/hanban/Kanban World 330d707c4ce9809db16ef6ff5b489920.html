@@ -1,0 +1,830 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Kanban World</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="330d707c-4ce9-809d-b16e-f6ff5b489920" class="page sans"><header><h1 class="page-title" dir="auto">Kanban World</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-date"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/calendar_gray.svg" style="width:14px;height:14px;display:block"/></span>Date</th><td><time datetime="2026-04-13">April 13, 2026</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Tags</th><td></td></tr></tbody></table></header><div class="page-body"><div id="330d707c-4ce9-80f3-9afa-fec38c1f82ee" class="collection-content" dir="ltr"><h4 class="collection-title"></h4><div class="collection-content-wrapper"><table class="collection-content"><colgroup><col style="width:58.333333333333336%"/><col style="width:41.666666666666664%"/></colgroup><thead><tr><th><span class="icon property-icon"><img src="https://app.notion.com/icons/font_gray.svg" style="width:14px;height:14px;display:block"/></span>Name</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/friends_gray.svg" style="width:14px;height:14px;display:block"/></span>Assign</th></tr></thead><tbody><tr id="341d707c-4ce9-805a-b85f-c3097ea91403"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BMaskarray%5D%5D%20-%20referenced%20in%20Sato%20md%20341d707c4ce9805ab85fc3097ea91403.html" data-notion-page-id="341d707c-4ce9-805a-b85f-c3097ea91403" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Maskarray]] - referenced in Sato.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-8078-b253-e229001d99cf"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BGenerational%20Conflict%5D%5D%20-%20referenced%20in%20Amarta%20m%20341d707c4ce98078b253e229001d99cf.html" data-notion-page-id="341d707c-4ce9-8078-b253-e229001d99cf" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Generational Conflict]] - referenced in Amarta.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-801f-8eb1-ef62973ab2a9"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BPower%20and%20Family%20Legacy%5D%5D%20-%20referenced%20in%20Amarta%20341d707c4ce9801f8eb1ef62973ab2a9.html" data-notion-page-id="341d707c-4ce9-801f-8eb1-ef62973ab2a9" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Power and Family Legacy]] - referenced in Amarta.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-800b-9f42-d4e661854472"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BThe%20Four%20Friends%5D%5D%20-%20referenced%20in%20Thoulien%20Mult%20341d707c4ce9800b9f42d4e661854472.html" data-notion-page-id="341d707c-4ce9-800b-9f42-d4e661854472" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[The Four Friends]] - referenced in Thoulien Multiour.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-80dd-a5ae-c18c426a9f44"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BDevotion%20and%20Sacrifice%5D%5D%20-%20referenced%20in%20Amarta%20%20341d707c4ce980dda5aec18c426a9f44.html" data-notion-page-id="341d707c-4ce9-80dd-a5ae-c18c426a9f44" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Devotion and Sacrifice]] - referenced in Amarta.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-806b-8ae9-ec48e944e8ca"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BFriendship%20Under%20Pressure%5D%5D%20-%20referenced%20in%20Burn%20341d707c4ce9806b8ae9ec48e944e8ca.html" data-notion-page-id="341d707c-4ce9-806b-8ae9-ec48e944e8ca" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Friendship Under Pressure]] - referenced in Burning Punches and Frozen Kicks.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-802a-a600-e220ce6d84a5"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BFather&#x27;s%20Legacy%20as%20Protagonist&#x27;s%20Burden%5D%5D%20-%20refe%20341d707c4ce9802aa600e220ce6d84a5.html" data-notion-page-id="341d707c-4ce9-802a-a600-e220ce6d84a5" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Father&#x27;s Legacy as Protagonist&#x27;s Burden]] - referenced in Civil Ser-vant.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-803e-a5ef-fb8c8a2f63f3"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BMemory%20and%20Identity%5D%5D%20-%20referenced%20in%20Universal%20%20341d707c4ce9803ea5effb8c8a2f63f3.html" data-notion-page-id="341d707c-4ce9-803e-a5ef-fb8c8a2f63f3" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Memory and Identity]] - referenced in Universal Saga.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-8076-bf62-f08be801de4c"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BRags%20to%20Power%5D%5D%20-%20referenced%20in%20Lvl%203%20Power%20md%20341d707c4ce98076bf62f08be801de4c.html" data-notion-page-id="341d707c-4ce9-8076-bf62-f08be801de4c" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Rags to Power]] - referenced in Lvl 3 Power.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-805d-b590-f90c4ed2e5e9"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BDivine%20Comic%20Relief%5D%5D%20-%20referenced%20in%20Amarta%20md%20341d707c4ce9805db590f90c4ed2e5e9.html" data-notion-page-id="341d707c-4ce9-805d-b590-f90c4ed2e5e9" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Divine Comic Relief]] - referenced in Amarta.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-80fd-8dc0-ec5125cea5ac"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BThe%20Chosen%20One&#x27;s%20Burden%5D%5D%20-%20referenced%20in%20Univer%20341d707c4ce980fd8dc0ec5125cea5ac.html" data-notion-page-id="341d707c-4ce9-80fd-8dc0-ec5125cea5ac" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[The Chosen One&#x27;s Burden]] - referenced in Universal Saga.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-80a6-8bd1-f74fc0f77d24"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BDual%20World%20Structure%5D%5D%20-%20referenced%20in%20Civil%20Ser%20341d707c4ce980a68bd1f74fc0f77d24.html" data-notion-page-id="341d707c-4ce9-80a6-8bd1-f74fc0f77d24" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Dual World Structure]] - referenced in Civil Ser-vant.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-806c-9eb1-c9ebcf3a0a3c"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BRival-to-War%20Arc%20Structure%5D%5D%20-%20referenced%20in%20Bur%20341d707c4ce9806c9eb1c9ebcf3a0a3c.html" data-notion-page-id="341d707c-4ce9-806c-9eb1-c9ebcf3a0a3c" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Rival-to-War Arc Structure]] - referenced in Burning Punches and Frozen Kicks.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-8094-853a-c2be07822a89"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BFaction%20Politics%20in%20Sci-Fi%5D%5D%20-%20referenced%20in%20Civ%20341d707c4ce98094853ac2be07822a89.html" data-notion-page-id="341d707c-4ce9-8094-853a-c2be07822a89" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Faction Politics in Sci-Fi]] - referenced in Civil Ser-vant.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-80c8-829c-ee04680c284e"><td class="cell-title"><a href="Kanban%20World/Untitled/%5BVillain%20Faction%20Within%20a%20Meritocracy%5D%5D%20-%20referenc%20341d707c4ce980c8829cee04680c284e.html" data-notion-page-id="341d707c-4ce9-80c8-829c-ee04680c284e" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[Villain Faction Within a Meritocracy]] - referenced in Lvl 3 Power.md</a></td><td class="cell-CycL"></td></tr><tr id="341d707c-4ce9-8001-ba8d-e6c9a7f5d803"><td class="cell-title"><a href="Kanban%20World/Untitled/%5B%5BElemental%20Powers%20Cosmology%5D%5D%20-%20referenced%20in%20Bur%20341d707c4ce98001ba8de6c9a7f5d803.html" data-notion-page-id="341d707c-4ce9-8001-ba8d-e6c9a7f5d803" data-notion-space-id="d1fd707c-4ce9-81b0-9c51-0003df87dbd2">
+[[Elemental Powers Cosmology]] - referenced in Burning Punches and Frozen Kicks.md but not found in world/</a></td><td class="cell-CycL"></td></tr></tbody></table></div><br/><br/></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"><hr/><details open="" style="padding-top:1em"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Page comments</summary><div class="indented"><div><ul class="toggle"><li><div><span class="user" style="padding:0.2em"><span class="icon text-icon user-icon"><span class="user-icon-inner">J</span></span><span><b>JAGMOHAN SINGH MALHI</b> <time style="font-size:0.8em">Apr 13, 2026, 7:45 PM</time></span></span></div><div style="padding:0.2em">I&#x27;ll help you find wiki links that don&#x27;t have corresponding files. Let me start by examining the repository structure and the wiki pages.Now let me explore the story-wiki directory structure:Now I need to search the <a href="http://index.md/">index.md</a> and all files for wikilinks and compare them to actual files. Let me extract all the wikilinks from <a href="http://index.md/">index.md</a> and check each one.Let me search for wiki links in a different way:Let me check several full story pages to identify all wikilinks and cross-reference them:Now I&#x27;ll compile all the wikilinks I found and identify which ones don&#x27;t have corresponding files:<br/><br/>Based on my analysis of your wiki, here are the <strong>wikilinks referenced in your content that do NOT have corresponding files</strong>:<br/><br/>## Missing Files (Broken Wikilinks)<br/><br/>### Missing Character Pages:<br/>1. <strong>[[Brahma]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>2. <strong>[[Narad Muni]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>3. <strong>[[Speed]]</strong> - referenced in <a href="http://sato.md/">Sato.md</a><br/>4. <strong>[[Maskarray]]</strong> - referenced in <a href="http://sato.md/">Sato.md</a><br/>5. <strong>[[The Lover]]</strong> - referenced in Thoulien <a href="http://multiour.md/">Multiour.md</a><br/>6. <strong>[[The Four Friends]]</strong> - referenced in Thoulien <a href="http://multiour.md/">Multiour.md</a><br/><br/>### Missing Theme Pages:<br/>1. <strong>[[Power and Family Legacy]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>2. <strong>[[Generational Conflict]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>3. <strong>[[Devotion and Sacrifice]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>4. <strong>[[Friendship Under Pressure]]</strong> - referenced in Burning Punches and Frozen <a href="http://kicks.md/">Kicks.md</a><br/>5. <strong>[[Father&#x27;s Legacy as Protagonist&#x27;s Burden]]</strong> - referenced in Civil <a href="http://ser-vant.md/">Ser-vant.md</a><br/>6. <strong>[[Rags to Power]]</strong> - referenced in Lvl 3 <a href="http://power.md/">Power.md</a><br/>7. <strong>[[Memory and Identity]]</strong> - referenced in Universal <a href="http://saga.md/">Saga.md</a><br/>8. <strong>[[The Chosen One&#x27;s Burden]]</strong> - referenced in Universal <a href="http://saga.md/">Saga.md</a><br/>9. <strong>[[Power and Family Legacy]]</strong> - referenced in Immortality vs. <a href="http://mortality.md/">Mortality.md</a> (already listed)<br/><br/>### Missing Technique Pages:<br/>1. <strong>[[Divine Comic Relief]]</strong> - referenced in <a href="http://amarta.md/">Amarta.md</a><br/>2. <strong>[[Rival-to-War Arc Structure]]</strong> - referenced in Burning Punches and Frozen <a href="http://kicks.md/">Kicks.md</a><br/>3. <strong>[[Dual World Structure]]</strong> - referenced in Civil <a href="http://ser-vant.md/">Ser-vant.md</a><br/>4. <strong>[[Faction Politics in Sci-Fi]]</strong> - referenced in Civil <a href="http://ser-vant.md/">Ser-vant.md</a><br/>5. <strong>[[Villain Faction Within a Meritocracy]]</strong> - referenced in Lvl 3 <a href="http://power.md/">Power.md</a><br/><br/>### Missing Story Pages:<br/>1. <strong>[[God and Demon Within]]</strong> - only stub exists, referenced as theme link<br/>2. <strong>[[Poor Cleaner]]</strong> - referenced in <a href="http://index.md/">index.md</a>, page exists but minimal<br/>3. <strong>[[Saga Stand Alone]]</strong> - page stub exists but referenced in multiple places<br/><br/>### Missing World-Building Pages:<br/>1. <strong>[[Elemental Powers Cosmology]]</strong> - referenced in Burning Punches and Frozen <a href="http://kicks.md/">Kicks.md</a> but not found in world/<br/><br/><strong>Total: 21 broken wikilinks</strong><br/><br/>This represents orphan concepts that are mentioned but not yet developed into full wiki pages. These would be good candidates for your next INGEST operations or lint cleanup passes.</div><div style="padding:0.3em"></div></li></ul></div><hr/></div></details></span></body></html>
