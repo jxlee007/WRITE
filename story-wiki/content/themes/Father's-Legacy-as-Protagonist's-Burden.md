@@ -1,13 +1,13 @@
 ---
 layout: default
 title: "Father's Legacy as Protagonist's Burden"
-version: 1.1
+version: 1.2
 last-modified: 2026-12-08
 ---
 
 # Father's Legacy as Protagonist's Burden
 
-**Central in:** [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+**Central in:** [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)
 **Echoes in:** [Universal Saga](../stories/Universal-Saga.md), [[007-Spy|007 Spy Continue]]
 
 ---
@@ -56,4 +56,4 @@ When this pattern works, it is because the protagonist's burden is **specific an
 
 ## Sources
 
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)

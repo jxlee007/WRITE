@@ -1,13 +1,13 @@
 ---
 layout: default
 title: "Faction Politics in Sci-Fi"
-version: 1.1
+version: 1.2
 last-modified: 2026-12-08
 ---
 
 # Faction Politics in Sci-Fi
 
-**Used In:** [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+**Used In:** [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)
 **Echoes In:** [Lvl 3 Power](../stories/Lvl-3-Power.md) (house system), [[007-Spy|007 Spy Continue]] (international intelligence)
 
 ---
@@ -46,4 +46,4 @@ The card-house system in [Lvl 3 Power](../stories/Lvl-3-Power.md) (Spade, Diamon
 
 ## Sources
 
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)

@@ -1,11 +1,13 @@
 ---
 layout: default
 title: "Dual World Structure"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Dual World Structure
 
-**Used In:** [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+**Used In:** [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)
 **Related:** [Faction Politics in Sci-Fi](Faction-Politics-in-Sci-Fi.md), [Power Level System Design](Power-Level-System-Design.md)
 
 ---
@@ -46,4 +48,4 @@ The Dual World Structure is reusable wherever physical and digital spaces genuin
 
 ## Sources
 
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)

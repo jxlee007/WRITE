@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Civil Ser-vant"
-version: 3.1
-last-modified: 2026-08-24
+version: 3.2
+last-modified: 2026-12-08
 ---
 
 # Civil Ser-vant
@@ -40,11 +40,23 @@ A cyberpunk anime aesthetic featuring gritty street-level intimacy:
 
 ## Characters
 
-### Main Protagonists
-- **The Awakened (Protagonist)** — son of the scientist; ordinary-seeming, discovers extraordinary inherited access and experimental neural firmware.
-- **Craze** — a broken ex-spy contractor (Badge 007) whose parallel operations intersect with the Awakened.
-- **The Scientist (Father)** — built the global cyberspace; likely deceased or inaccessible.
-- [EXPECT 0](characters/EXPECT-0.md) — a lone psycho operative existing outside every allegiance, functioning at the highest calibre.
+### Main Protagonists & Allies
+- [[The-Awakened]] — son of [[The-Scientist]]; awakens after 18 years in stasis with permanent Quantum Firmware granting resistance to behavioral overlays and perception of Protocol Windows.
+- [[Craze]] — broken ex-spy contractor (Badge `007`, aligned with the `Expect Zero` doctrine shared with [[EXPECT-0]] and linked to [[Subject-Alpha]] in [[007-Spy]]).
+- [[The-Scientist]] — creator of the humanitarian governance middleware that evolved into **The Mesh (Kernel: CIVILNET)** and the Quantum Firmware.
+- [[The-Assistant]] — presumed-dead lab partner monitoring legacy systems from the shadows to guide the Awakened.
+- [[Nano-Spark]] — leader of Downstack's E-Scoots Gang and Craze's protégé in micro-sabotage and `#FOR-CRAZE` broadcasts.
+- [[EXPECT-0]] — lone psycho operative existing outside every allegiance, functioning at the highest calibre.
+
+### The Awakened's Crew
+- [[Scout]] — Upstack/Downstack verticality and traversal pathfinder.
+- [[Warden]] — crowd control and high-density concealment specialist.
+- [[Rigger]] — hardware hacker bypassing municipal locks and Triplet docks.
+- [[Mouthpiece]] — social engineer manipulating Decree interpretations and public sentiment.
+
+### The Mesh (`Kernel: CIVILNET`) & Enforcers
+- [[Admiral-R]] — uploaded human military strategist commanding the Hive Defence Mechanism and three Mountain Backup Fortresses.
+- [[Triplets]] — modular autonomous enforcement units (`AAA` patrol, `BBB` heavy suppression, `CCC` stealth capture, through `ZZZ`).
 
 ### The Spirits — Leadership & Operatives
 - [Viper](characters/Viper.md) — founder and initial leader of the Spirits; deceased ~3 weeks before the pilot. Story explored progressively via flashback through the arc.
@@ -61,7 +73,7 @@ A cyberpunk anime aesthetic featuring gritty street-level intimacy:
 ## Factions & Setting
 
 * **Upstack / Downstack**: The vertical stratification of the city.
-* **The Mesh**: The omnipresent AI mesh governing the city, enforcing rules through the Decree system.
+* **The Mesh (Kernel: CIVILNET)**: The omnipresent AI governance matrix operating civically as The Mesh atop the licensed CIVILNET middleware kernel, enforcing rotating Decrees across cities.
 * **The Spirits / The Collective**: A covert anti-government faction operating primarily in Downstack. Runs an illegal organ black market as its primary funding mechanism. Named "Spirits" by public mythology — believed to be soulless, unfightable, supernatural. The internal reality is the opposite: most core members carry deep moral weight. The faction's *bad* members are the ones who live up to the myth, and their cruelty maintains the fear that protects everyone else. See [Cyberpunk Haunting Spirits](ideas/Cyberpunk-Haunting-Spirits.md).
 
 ---
@@ -101,8 +113,13 @@ A cyberpunk anime aesthetic featuring gritty street-level intimacy:
 
 The pilot episode introduces the Mesh's Decree mechanics and enforcement apparatus, establishes the dual-protagonist mystery, and ends on a convergence hook that sets up the rest of the series.
 
-* [CIVIL: Pilot Episode Comic Story Beat](./prose/SB-PILOT.md)
-* [CIVIL: Pilot Episode Story Context](./prose/SC-PILOT.md)
+* Pilot comic story beat & context (`prose/SB-PILOT.md`, `prose/SC-PILOT.md`, `prose/scenes/draft-scene-001-gaps-in-the-rhythm.md`) — rendered interactively under **Scripts** as `Civil Ser-vant: Transit Hub Encounter`.
+* Teaser production & shot sheet (`prose/teaser-the-faultline.md`) — 60-second `"The Faultline"` trailer sequence featuring [[Venus]] and [[Tremor]] under **Scripts**.
+
+## Knowledge Base, GVD & Interactive Hub
+* [[CIVIL-Knowledge-Base]] — Complete 14-chapter canonical bible (`Year -40` through `Act III`, Illusion State, `4` Branching Endings, `3` Post-Credits Epilogues, and `10`-term Glossary).
+* [[Game-Vision-Document]] — Open-world India cyberpunk action RPG GVD (mag-line surfing, Compliance/Defiance, Zap Gates, Harbor-Grid MVP).
+* Interactive prototype archive & media: `assets/civil/` (`.webp` panels, `character.webp`, `craze.webp`, `.webm` clip; retired Vite prototype archived under `assets/civil/archive/`).
 
 ---
 

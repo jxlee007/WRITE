@@ -47,7 +47,7 @@ In the current arc, Alpha thwarts a massive weapons formula delivery by the powe
 
 ## Interactive Dossier & Prose Pipeline
 - [[Shadow-Protocol-Archive]] — 31 interactive case files (`01a`–`06h`), 39 story nodes (`spy-story.json`), hover-unredact spans, and the ₹80 motif (`/dossier` portal).
-- Prose planning & screenplay: [Prose Outline](prose/_outline.md) · [Screenplay Prompts](prose/screenplay.md) · [Canonical Context](prose/context.md) · [Timeline](prose/timeline.md) · [World-Building Notes](prose/wb-notes.md) · [Scene 001](prose/scenes/draft-scene-001-the-choice.md)
+- Prose pipeline (`story-wiki/content/stories/movies/007-Spy/prose/`): `_outline.md`, `screenplay.md`, `context.md`, `timeline.md`, `wb-notes.md`, `scenes/draft-scene-001-the-choice.md` (rendered interactively under **Scripts** as `007: Spy Continue` treatment and AI screenplay).
 - Visual assets: `assets/spy/images/` (prototype archive at `assets/spy/archive/`)
 
 ## Sources

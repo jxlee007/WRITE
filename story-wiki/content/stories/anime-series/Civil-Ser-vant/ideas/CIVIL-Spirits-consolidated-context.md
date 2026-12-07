@@ -1,3 +1,10 @@
+---
+layout: default
+title: "CIVIL / Cyberpunk Haunting Spirits — Consolidated Context"
+version: 1.0
+last-modified: 2026-12-08
+---
+
 # CIVIL / CYBERPUNK HAUNTING SPIRITS — CONSOLIDATED CONTEXT
 **Purpose:** Reference document for continuing story development across sessions/tools.
 **Status:** All content below is confirmed/approved. Nothing speculative or unapproved is included.

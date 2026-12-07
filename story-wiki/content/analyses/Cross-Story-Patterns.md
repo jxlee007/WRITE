@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "Cross-Story Patterns"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Cross-Story Patterns
 
 > An analysis of recurring patterns, archetypes, and structural tendencies across all stories in the wiki.
-> Last updated: 2026-04-07
+> Last updated: 2026-12-08
 
 ---
 
@@ -23,14 +25,14 @@ title: "Cross-Story Patterns"
 
 ### The Obsessive Artist / Creator
 - **The Puppet Maker** ([Gumsum Puppet](../stories/Gumsum-Puppet.md)) — love for creation destroys him
-- **The Scientist Father** ([Civil Ser-vant](../stories/Civil-Ser-vant.md)) — creation (cyberspace) outlives and burdens his son
+- **The Scientist Father** ([Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)) — creation (cyberspace) outlives and burdens his son
 
 **Pattern:** The creator's work outlasts them and becomes either a burden or a weapon — the creation as both masterpiece and curse.
 
 ---
 
 ### The Legacy Burden
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md) — son must use father's creation against a corrupt AI
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md) — son must use father's creation against a corrupt AI
 - [Amarta](../stories/Amarta.md) — fifth generation inherits the burden of immortality they did not choose
 - [Universal Saga](../stories/Universal-Saga.md) — Chosen One with a destiny he wakes up without context for
 
@@ -60,7 +62,7 @@ title: "Cross-Story Patterns"
 ---
 
 ### The Hidden World Revealed
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md) — cyberspace beneath physical world
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md) — cyberspace beneath physical world
 - [Lvl 3 Power](../stories/Lvl-3-Power.md) — 52-card power hierarchy governing the world
 - [Amarta](../stories/Amarta.md) — immortality secret beneath a royal family's surface
 - [Shoshinsha Card Realm](../stories/Shoshinsha-Card-Realm.md) — shadow realm of spirits beneath Earth

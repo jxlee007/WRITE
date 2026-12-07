@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "index"
-version: 1.32
+version: 1.33
 last-modified: 2026-12-08
 ---
 
@@ -38,7 +38,7 @@ last-modified: 2026-12-08
 
 | Page | Genre | Format | Status | Excitement |
 |------|-------|--------|--------|------------|
-| [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) | Sci-Fi / Cyberpunk / Thriller | Web Series, Anime | In Work | 🔥 High |
+| [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) *(+ [KB](stories/anime-series/Civil-Ser-vant/ideas/CIVIL-Knowledge-Base.md), [GVD](stories/anime-series/Civil-Ser-vant/ideas/Game-Vision-Document.md))* | Sci-Fi / Cyberpunk / Thriller | Web Series, Anime | In Work | 🔥 High |
 | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) | Action / Sci-Fi / Thriller | Film, Web Series | In Work | 🔥 High |
 
 ---
@@ -98,6 +98,24 @@ last-modified: 2026-12-08
 | [White Bandit](stories/movies/Universal-Saga/characters/White-Bandit.md) | [Universal Saga](stories/movies/Universal-Saga/index.md) |
 | [Venus](stories/anime-series/Civil-Ser-vant/characters/Venus.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
 | [Tremor](stories/anime-series/Civil-Ser-vant/characters/Tremor.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [The Awakened](stories/anime-series/Civil-Ser-vant/characters/The-Awakened.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Craze (Expect Zero)](stories/anime-series/Civil-Ser-vant/characters/Craze.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Admiral R](stories/anime-series/Civil-Ser-vant/characters/Admiral-R.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [The Scientist](stories/anime-series/Civil-Ser-vant/characters/The-Scientist.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [The Assistant](stories/anime-series/Civil-Ser-vant/characters/The-Assistant.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Nano (Spark)](stories/anime-series/Civil-Ser-vant/characters/Nano-Spark.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Scout](stories/anime-series/Civil-Ser-vant/characters/Scout.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Warden](stories/anime-series/Civil-Ser-vant/characters/Warden.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Rigger](stories/anime-series/Civil-Ser-vant/characters/Rigger.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Mouthpiece](stories/anime-series/Civil-Ser-vant/characters/Mouthpiece.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Triplets (AAA/BBB/CCC)](stories/anime-series/Civil-Ser-vant/characters/Triplets.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [EXPECT 0](stories/anime-series/Civil-Ser-vant/characters/EXPECT-0.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Viper](stories/anime-series/Civil-Ser-vant/characters/Viper.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Badger (Rel)](stories/anime-series/Civil-Ser-vant/characters/Badger.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Languard](stories/anime-series/Civil-Ser-vant/characters/Languard.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Killer Bee](stories/anime-series/Civil-Ser-vant/characters/Killer-Bee.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Glitch Bros (Larson & Law)](stories/anime-series/Civil-Ser-vant/characters/Glitch-Bros.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Sonar](stories/anime-series/Civil-Ser-vant/characters/Sonar.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
 
 ---
 
@@ -224,4 +242,4 @@ last-modified: 2026-12-08
 
 ---
 
-*Last updated: 2026-12-08 | Wiki v1.32 | Total wiki pages: 151 | Raw idea files: 44*
+*Last updated: 2026-12-08 | Wiki v1.33 | Total wiki pages: 164 | Raw idea files: 44*

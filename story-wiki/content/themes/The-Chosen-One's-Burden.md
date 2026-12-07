@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "The Chosen One's Burden"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # The Chosen One's Burden
 
 **Central in:** [Universal Saga](../stories/Universal-Saga.md)
-**Echoes in:** [Civil Ser-vant](../stories/Civil-Ser-vant.md), [Amarta](../stories/Amarta.md)
+**Echoes in:** [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md), [Amarta](../stories/Amarta.md)
 
 ---
 
@@ -55,4 +57,4 @@ The strongest chosen-one stories in this catalog avoid triumphalism entirely. Th
 ## Sources
 
 - [Universal Saga](../stories/Universal-Saga.md)
-- [Civil Ser-vant](../stories/Civil-Ser-vant.md)
+- [Civil Ser-vant](../stories/anime-series/Civil-Ser-vant/index.md)

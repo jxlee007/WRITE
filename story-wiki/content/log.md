@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "log"
-version: 1.32
+version: 1.33
 last-modified: 2026-12-08
 ---
 
@@ -482,3 +482,16 @@ last-modified: 2026-12-08
 - Standardized frontmatter (`version: 1.0`, `last-modified: 2026-12-08`) on `Zafar.md`, `Blind-Superior.md`, `Villain-Pawha.md`, `Pawhas-Daughter.md`, `Poor-Cleaner.md`, plus `v1.1` on `analyses/Genre-Map.md`, `techniques/Faction-Politics-in-Sci-Fi.md`, `themes/Father's-Legacy-as-Protagonist's-Burden.md`, and `themes/Power-and-Family-Legacy.md`.
 - Bumped `007-Spy/index.md` (`v1.0 → v1.1`), core `SPY-main` characters (`v1.1 → v1.2`), `007-Spy/prose/_changes.md` (`v1.0 → v1.1`), and ran `PROSE-SYNC` on `draft-scene-001-the-choice.md` (`v1.0 → v1.1`).
 - `story-wiki/content/index.md` & `log.md` — bumped `version: 1.31 → 1.32`, repaired `007-Spy-Continue` paths, registered `Redacted`, `Rajan`, and `Shadow Protocol Archive`.
+
+---
+
+## [2026-12-08] integration | CIVIL-main Showcase & Civil Ser-vant Wiki Sync
+
+**Action:** Archived standalone `civil/CIVIL-main/` prototype and duplicate `assets/civil/refine-civil.md` into `assets/civil/archive/`, harmonized lore nomenclature as **The Mesh (Kernel: CIVILNET)**, created dedicated wiki sheets for missing core cast, repaired broken cross-story links, and integrated the interactive `/civil` hub (22 operatives, Upstack/Downstack Decree terminal, 40-year timeline, 4 endings, and `#FOR-CRAZE` glossary/comms) in Storypedia.
+
+**Wiki & Infra updates:**
+- Created `stories/anime-series/Civil-Ser-vant/ideas/CIVIL-Knowledge-Base.md` (`v1.0`) and `Game-Vision-Document.md` (`v1.0`).
+- Created `11` new character pages under `Civil-Ser-vant/characters/` (`The-Awakened.md`, `Craze.md` linked to `[[EXPECT-0]]` & `[[Subject-Alpha]]`, `Admiral-R.md`, `The-Scientist.md`, `The-Assistant.md`, `Nano-Spark.md`, `Scout.md`, `Warden.md`, `Rigger.md`, `Mouthpiece.md`, `Triplets.md`; all `v1.0`).
+- Added frontmatter (`v1.0`) to `ideas/CIVIL-Spirits-consolidated-context.md`; fixed broken `./prose/*.md` links and bumped `Civil-Ser-vant/index.md` (`v3.1 → v3.2`), `prose/_changes.md` (`v2.0 → v2.1`), and `PROSE-SYNC` on `draft-scene-001-gaps-in-the-rhythm.md` (`v1.5 → v1.6`).
+- Fixed broken `../stories/Civil-Ser-vant.md` links in `Cross-Story-Patterns.md` (`v1.1`), `Dual-World-Structure.md` (`v1.1`), `The-Chosen-One's-Burden.md` (`v1.1`), `Faction-Politics-in-Sci-Fi.md` (`v1.2`), and `Father's-Legacy-as-Protagonist's-Burden.md` (`v1.2`).
+- `story-wiki/content/index.md` & `log.md` — bumped `version: 1.32 → 1.33` and registered the unified `Civil Ser-vant` cast, KB, and GVD.
