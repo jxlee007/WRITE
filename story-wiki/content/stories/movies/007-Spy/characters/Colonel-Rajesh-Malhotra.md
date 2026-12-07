@@ -1,8 +1,8 @@
 ---
 layout: character
 title: "Colonel Rajesh Malhotra"
-version: 1.1
-last-modified: 2026-06-25
+version: 1.2
+last-modified: 2026-12-08
 ---
 # Colonel Rajesh Malhotra
 
@@ -39,4 +39,5 @@ last-modified: 2026-06-25
 - **2020**: Building Detonation - Triggered the building explosion in London, believing it successfully neutralized both Alpha and Kumar.
 
 ## Associated Stories
-- [[007-Spy-Continue]]
+- [[007-Spy]]
+- [[Shadow-Protocol-Archive]]

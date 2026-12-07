@@ -1,8 +1,8 @@
 ---
 layout: character
 title: "Dr. Sarah Kumar"
-version: 1.1
-last-modified: 2026-06-25
+version: 1.2
+last-modified: 2026-12-08
 ---
 # Dr. Sarah Kumar
 
@@ -24,7 +24,7 @@ last-modified: 2026-06-25
 ## Relationships
 * **Subject Alpha (Protagonist):** A deep, unresolved college bond. Her search for the rogue operative becomes an emotional and intellectual standoff between her duty and her hope.
 * **Colonel Rajesh Malhotra (Indian Officer):** Her superior officer and handler. He exploits her college connection to Alpha, manipulating her into leading the hunt without disclosing the target's true identity.
-* **College Male Friend:** Part of her original university circle whose war sacrifice deeply affected her.
+* **[[Rajan]] (College Male Friend):** Part of her original university circle whose war sacrifice deeply affected her.
 
 ## Specialties & Strengths
 * **Behavioral Profiling:** Reading target histories and predicting physical movements through psychological analysis.
@@ -39,4 +39,5 @@ last-modified: 2026-06-25
 - **2020**: Detonation Escape - Confronted Alpha in a RAW facility, escaped during Malhotra's building demolition, and vanished into a shadow flight.
 
 ## Associated Stories
-- [[007-Spy-Continue]]
+- [[007-Spy]]
+- [[Shadow-Protocol-Archive]]

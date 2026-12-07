@@ -1,8 +1,8 @@
 ---
 layout: character
 title: "Vincenzo Torretti"
-version: 1.1
-last-modified: 2026-06-25
+version: 1.2
+last-modified: 2026-12-08
 ---
 # Vincenzo Torretti
 
@@ -38,4 +38,5 @@ last-modified: 2026-06-25
 - **2018**: Extraction flight - Provided Alpha with escape flight trails to bypass RAW airport surveillance.
 
 ## Associated Stories
-- [[007-Spy-Continue]]
+- [[007-Spy]]
+- [[Shadow-Protocol-Archive]]

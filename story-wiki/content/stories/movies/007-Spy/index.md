@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "007 Spy Continue"
-version: 1.0
-last-modified: 2026-05-06
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # 007: Spy Continue
@@ -31,6 +31,9 @@ In the current arc, Alpha thwarts a massive weapons formula delivery by the powe
 - [[Colonel-Rajesh-Malhotra]] — Indian intelligence tracking Alpha.
 - [[Marshal-James-Bradley]] — US Marshal ally.
 - [[Vincenzo-Torretti]] — Mafia boss who helped him escape a US prison.
+- [[Poor-Cleaner]] — Supporting RAW insider / overlooked asset tied to the 007 ensemble.
+- [[Rajan]] — Alpha's university brother-in-arms whose war sacrifice ignites the vengeance arc.
+- [[Redacted]] — Unknown Class-Zero antagonist linked to the 2008 village attack.
 
 ## Themes
 
@@ -41,6 +44,11 @@ In the current arc, Alpha thwarts a massive weapons formula delivery by the powe
 ## Techniques
 
 - [[Villain-Daughter-Arc]]
+
+## Interactive Dossier & Prose Pipeline
+- [[Shadow-Protocol-Archive]] — 31 interactive case files (`01a`–`06h`), 39 story nodes (`spy-story.json`), hover-unredact spans, and the ₹80 motif (`/dossier` portal).
+- Prose planning & screenplay: [Prose Outline](prose/_outline.md) · [Screenplay Prompts](prose/screenplay.md) · [Canonical Context](prose/context.md) · [Timeline](prose/timeline.md) · [World-Building Notes](prose/wb-notes.md) · [Scene 001](prose/scenes/draft-scene-001-the-choice.md)
+- Visual assets: `assets/spy/images/` (prototype archive at `assets/spy/archive/`)
 
 ## Sources
 - `raw-sources/references/spy/raw-content.txt`

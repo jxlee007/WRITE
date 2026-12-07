@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "log"
-version: 1.31
+version: 1.32
 last-modified: 2026-12-08
 ---
 
@@ -471,3 +471,14 @@ last-modified: 2026-12-08
 **Versioning & catalog updates:**
 - `story-wiki/content/index.md` — bumped `version: 1.30 → 1.31`, added `Lvl 3 Power` to Raw Ideas table (44 raw idea files, Seed Date `2023-09-23`).
 - `story-wiki/content/log.md` — bumped `version: 1.30 → 1.31`, appended this entry.
+---
+
+## [2026-12-08] integration | SPY-main Interactive Dossier & 007-Spy Wiki Sync
+
+**Action:** Retired standalone prototype `spy/SPY-main/` into `assets/spy/` (`images/` + offline `archive/`), synced `007-Spy` canon pages, fixed repo-wide broken `007-Spy-Continue` links, and integrated the native interactive `/dossier` hub (31 cases, 12 characters) in Storypedia.
+
+**Wiki & Infra updates:**
+- Created `stories/movies/007-Spy/characters/Redacted.md` (`v1.0`), `Rajan.md` (`v1.0`), and `ideas/Shadow-Protocol-Archive.md` (`v1.0`).
+- Standardized frontmatter (`version: 1.0`, `last-modified: 2026-12-08`) on `Zafar.md`, `Blind-Superior.md`, `Villain-Pawha.md`, `Pawhas-Daughter.md`, `Poor-Cleaner.md`, plus `v1.1` on `analyses/Genre-Map.md`, `techniques/Faction-Politics-in-Sci-Fi.md`, `themes/Father's-Legacy-as-Protagonist's-Burden.md`, and `themes/Power-and-Family-Legacy.md`.
+- Bumped `007-Spy/index.md` (`v1.0 → v1.1`), core `SPY-main` characters (`v1.1 → v1.2`), `007-Spy/prose/_changes.md` (`v1.0 → v1.1`), and ran `PROSE-SYNC` on `draft-scene-001-the-choice.md` (`v1.0 → v1.1`).
+- `story-wiki/content/index.md` & `log.md` — bumped `version: 1.31 → 1.32`, repaired `007-Spy-Continue` paths, registered `Redacted`, `Rajan`, and `Shadow Protocol Archive`.

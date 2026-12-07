@@ -1,14 +1,14 @@
 ---
 scene: 001
 title: "The Choice"
-version: 1.0
-last-modified: 2026-07-09
+version: 1.1
+last-modified: 2026-12-08
 status: draft
 story: 007-Spy
 characters: ["Subject Alpha", "Dr. Sarah Kumar"]
 infra-baseline:
-  "characters/Subject-Alpha.md": 1.1
-  "characters/Dr.-Sarah-Kumar.md": 1.1
+  "characters/Subject-Alpha.md": 1.2
+  "characters/Dr.-Sarah-Kumar.md": 1.2
 ---
 
 # Scene 001 — The Choice

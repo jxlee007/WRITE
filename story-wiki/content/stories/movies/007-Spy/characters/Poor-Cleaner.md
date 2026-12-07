@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Poor Cleaner"
+version: 1.0
+last-modified: 2026-12-08
 ---
 
 # Poor Cleaner
@@ -48,11 +50,11 @@ The story's emotional engine is the gap between how the world now sees him (invi
 
 - The "bus cleaner" setting is deliberate low-status framing — maximum contrast with the elite competence reveal
 - The Nawazuddin Siddiqui inspiration anchors the tone: no theatrics, no self-pity, just contained force
-- Connection to [007 Spy Continue](007-Spy-Continue.md) — this character likely feeds into that story's operative ensemble
+- Connection to [[007-Spy|007 Spy Continue]] — this character likely feeds into that story's operative ensemble
 
 ---
 
 ## Sources
 
 - `stories-index.json` entry (Poor Cleaner)
-- [007 Spy Continue](007-Spy-Continue.md)
+- [[007-Spy|007 Spy Continue]]

@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { pagesBySlug, categoryLabels, categoryIcons } from '@/data/wiki-generated';
 import { WikiRenderer } from '@/components/wiki/WikiRenderer';
 import { TableOfContents } from '@/components/wiki/TableOfContents';
+import { SpyDossierPortalCard } from '@/components/dossier/SpyDossierPortalCard';
 import { ArrowLeft } from 'lucide-react';
 
 export default function WikiPage() {
@@ -61,6 +62,8 @@ export default function WikiPage() {
             {page.title}
           </h1>
         </div>
+
+        {page.slug === '007-spy' && <SpyDossierPortalCard variant="wiki" />}
 
         {/* Content */}
         <WikiRenderer content={page.content} />

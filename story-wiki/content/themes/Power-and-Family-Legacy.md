@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "Power and Family Legacy"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Power and Family Legacy
 
 **Central in:** [Amarta](../stories/Amarta.md)
-**Echoes in:** [Lvl 3 Power](../stories/Lvl-3-Power.md), [Universal Saga](../stories/Universal-Saga.md), [007 Spy Continue](../stories/007-Spy-Continue.md)
+**Echoes in:** [Lvl 3 Power](../stories/Lvl-3-Power.md), [Universal Saga](../stories/Universal-Saga.md), [[007-Spy|007 Spy Continue]]
 
 ---
 

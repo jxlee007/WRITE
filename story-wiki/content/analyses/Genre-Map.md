@@ -1,13 +1,15 @@
 ---
 layout: default
 title: "Genre Map"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Genre Map
 
 > Distribution of genres across all stories in the wiki.
 > Covers confirmed stories, anime series, short films, and concept fragments.
-> Last updated: 2026-05-05
+> Last updated: 2026-12-08
 
 ---
 
@@ -22,8 +24,8 @@ A story may carry multiple genres. A `✓` marks primary or strong presence; `·
 | [Crazzy Punjaban](../stories/movies/Crazzy-Punjaban/index.md) | | ✓ | | ✓ | | ✓ | | | | |
 | [DRIFT-LANDERS](../stories/movies/DRIFT-LANDERS/index.md) | ✓ | | | | ✓ | | ✓ | | | |
 | [Lvl 3 Power](../stories/movies/Lvl-3-Power/index.md) | ✓ | ✓ | | · | | | | | | |
-| [007 Spy Continue](../stories/movies/007-Spy-Continue/index.md) | ✓ | | | | ✓ | | | | | |
-| [NF Hope](../stories/movies/007-Spy-Continue/index.md) *(007 universe)* | ✓ | | | | ✓ | | | | | |
+| [007 Spy Continue](../stories/movies/007-Spy/index.md) | ✓ | | | | ✓ | | | | | |
+| [NF Hope](../stories/movies/007-Spy/index.md) *(007 universe)* | ✓ | | | | ✓ | | | | | |
 | [Orangutan Tiger](../stories/movies/Orangutan-Tiger/index.md) | · | | | ✓ | | | | | | |
 | [The Lost Cafe](../stories/movies/The-Lost-Cafe/index.md) | | | | ✓ | ✓ | | | | | |
 | [The Rift Series](../stories/movies/The-Rift-Series/index.md) | | | | ✓ | | | | | ✓ | |

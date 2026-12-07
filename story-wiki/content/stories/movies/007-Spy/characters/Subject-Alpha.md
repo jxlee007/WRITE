@@ -1,8 +1,8 @@
 ---
 layout: character
 title: "Subject Alpha"
-version: 1.1
-last-modified: 2026-06-25
+version: 1.2
+last-modified: 2026-12-08
 ---
 # Subject Alpha
 
@@ -40,4 +40,5 @@ last-modified: 2026-06-25
 - **2020**: London Incident - Infiltrated the RAW London building to rescue Dr. Kumar, detonated the building, and faked their deaths.
 
 ## Associated Stories
-- [[007-Spy-Continue]]
+- [[007-Spy]]
+- [[Shadow-Protocol-Archive]]

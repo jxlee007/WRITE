@@ -1,8 +1,8 @@
 ---
 layout: character
 title: "Marshal James Bradley"
-version: 1.1
-last-modified: 2026-06-25
+version: 1.2
+last-modified: 2026-12-08
 ---
 # Marshal James Bradley
 
@@ -36,4 +36,5 @@ last-modified: 2026-06-25
 - **2018**: Staged Release - Facilitated the secure transfer and legal bail illusion, enabling Alpha's escape.
 
 ## Associated Stories
-- [[007-Spy-Continue]]
+- [[007-Spy]]
+- [[Shadow-Protocol-Archive]]

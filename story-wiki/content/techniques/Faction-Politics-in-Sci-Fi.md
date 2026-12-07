@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "Faction Politics in Sci-Fi"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Faction Politics in Sci-Fi
 
 **Used In:** [Civil Ser-vant](../stories/Civil-Ser-vant.md)
-**Echoes In:** [Lvl 3 Power](../stories/Lvl-3-Power.md) (house system), [007 Spy Continue](../stories/007-Spy-Continue.md) (international intelligence)
+**Echoes In:** [Lvl 3 Power](../stories/Lvl-3-Power.md) (house system), [[007-Spy|007 Spy Continue]] (international intelligence)
 
 ---
 

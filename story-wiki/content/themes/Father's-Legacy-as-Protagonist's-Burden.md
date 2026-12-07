@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "Father's Legacy as Protagonist's Burden"
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # Father's Legacy as Protagonist's Burden
 
 **Central in:** [Civil Ser-vant](../stories/Civil-Ser-vant.md)
-**Echoes in:** [Universal Saga](../stories/Universal-Saga.md), [007 Spy Continue](../stories/007-Spy-Continue.md)
+**Echoes in:** [Universal Saga](../stories/Universal-Saga.md), [[007-Spy|007 Spy Continue]]
 
 ---
 

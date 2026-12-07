@@ -1,6 +1,6 @@
 ---
-version: 1.0
-last-modified: 2026-05-15
+version: 1.1
+last-modified: 2026-12-08
 ---
 
 # 007: Spy Continue — Infra Change Log
@@ -25,3 +25,6 @@ last-modified: 2026-05-15
 - **Prose impact:** Character backgrounds, geopolitical contexts, and relationships updated to align with the canonical .1-SPY source of truth.
 - **Scenes to review:** 001 to 039 (needs drift verification after new details integrated).
 
+## [2026-12-08] SPY-main Archive Integration & Infra Sync
+- **Scope (MINOR):** Repaired broken `[[007-Spy-Continue]]` backlinks across existing character sheets, standardized missing YAML frontmatter (`version`, `last-modified`), added missing canon characters (`Redacted.md` v1.0, `Rajan.md` v1.0), added `ideas/Shadow-Protocol-Archive.md` (v1.0), and bumped `007-Spy/index.md` (`1.0 → 1.1`) plus core `SPY-main` characters (`Subject-Alpha.md`, `Dr.-Sarah-Kumar.md`, `Colonel-Rajesh-Malhotra.md`, `Marshal-James-Bradley.md`, `Vincenzo-Torretti.md` `1.1 → 1.2`).
+- **PROSE-SYNC Check:** Audited `prose/scenes/draft-scene-001-the-choice.md` (`version: 1.0 → 1.1`). All character updates are non-breaking link/frontmatter repairs consistent with Rajan's existing canonical naming and Alpha/Sarah's corridor beat; updated `infra-baseline` references to `1.2` cleanly.

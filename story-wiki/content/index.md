@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "index"
-version: 1.31
+version: 1.32
 last-modified: 2026-12-08
 ---
 
@@ -22,7 +22,7 @@ last-modified: 2026-12-08
 | [Crazzy Punjaban](stories/movies/Crazzy-Punjaban/index.md) | Comedy / Drama / Supernatural | Film | In Work | 🔥 High |
 | [DRIFT-LANDERS](stories/movies/DRIFT-LANDERS/index.md) | Action / Crime / Sports | Film, Web Series | In Work | 🔥 High |
 | [Lvl 3 Power](stories/movies/Lvl-3-Power/index.md) | Supernatural / Battle Fantasy | Anime, Web Series | In Work | 🔥 High |
-| [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) | Spy / Action / Thriller | Film, Web Series | In Work | 🔥 High |
+| [007 Spy Continue](stories/movies/007-Spy/index.md) *(+ [Archive](stories/movies/007-Spy/ideas/Shadow-Protocol-Archive.md))* | Spy / Action / Thriller | Film, Web Series | In Work | 🔥 High |
 | ↳ NF Hope *(part of 007 universe)* | Action / Spy Thriller | Anime | In Work | 🔥 High |
 | [Orangutan Tiger](stories/movies/Orangutan-Tiger/index.md) | Adventure / Family / Allegory | Anime, Film | In Work | 🔥 High |
 | [The Lost Cafe](stories/movies/The-Lost-Cafe/index.md) | Psychological Thriller / Drama | Film | In Work | 🔥 High |
@@ -66,16 +66,18 @@ last-modified: 2026-12-08
 
 | Page | Appears In |
 |------|-----------|
-| [Poor Cleaner](stories/movies/007-Spy-Continue/characters/Poor-Cleaner.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Subject Alpha](stories/movies/007-Spy-Continue/characters/Subject-Alpha.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Dr. Sarah Kumar](stories/movies/007-Spy-Continue/characters/Dr.-Sarah-Kumar.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Colonel Rajesh Malhotra](stories/movies/007-Spy-Continue/characters/Colonel-Rajesh-Malhotra.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Marshal James Bradley](stories/movies/007-Spy-Continue/characters/Marshal-James-Bradley.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Vincenzo Torretti](stories/movies/007-Spy-Continue/characters/Vincenzo-Torretti.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Zafar](stories/movies/007-Spy-Continue/characters/Zafar.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Blind Superior](stories/movies/007-Spy-Continue/characters/Blind-Superior.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Villain Pawha](stories/movies/007-Spy-Continue/characters/Villain-Pawha.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Pawha's Daughter](stories/movies/007-Spy-Continue/characters/Pawhas-Daughter.md) | [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
+| [Poor Cleaner](stories/movies/007-Spy/characters/Poor-Cleaner.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Subject Alpha](stories/movies/007-Spy/characters/Subject-Alpha.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Dr. Sarah Kumar](stories/movies/007-Spy/characters/Dr.-Sarah-Kumar.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Colonel Rajesh Malhotra](stories/movies/007-Spy/characters/Colonel-Rajesh-Malhotra.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Marshal James Bradley](stories/movies/007-Spy/characters/Marshal-James-Bradley.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Vincenzo Torretti](stories/movies/007-Spy/characters/Vincenzo-Torretti.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Zafar](stories/movies/007-Spy/characters/Zafar.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Blind Superior](stories/movies/007-Spy/characters/Blind-Superior.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Villain Pawha](stories/movies/007-Spy/characters/Villain-Pawha.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Pawha's Daughter](stories/movies/007-Spy/characters/Pawhas-Daughter.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [\[REDACTED\]](stories/movies/007-Spy/characters/Redacted.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Rajan](stories/movies/007-Spy/characters/Rajan.md) | [007 Spy Continue](stories/movies/007-Spy/index.md) |
 | [Brahma](stories/movies/Amarta/characters/Brahma.md) | [Amarta](stories/movies/Amarta/index.md) |
 | [Narad Muni](stories/movies/Amarta/characters/Narad-Muni.md) | [Amarta](stories/movies/Amarta/index.md) |
 | [Sato](stories/movies/Lvl-3-Power/characters/Sato.md) | [Lvl 3 Power](stories/movies/Lvl-3-Power/index.md) |
@@ -110,12 +112,12 @@ last-modified: 2026-12-08
 | [Identity and the Double Self](themes/Identity-and-the-Double-Self.md) | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
 | [Betrayal and Loyalty](themes/Betrayal-and-Loyalty.md) | [Orangutan Tiger](stories/movies/Orangutan-Tiger/index.md), [Vyapar](stories/movies/Vyapar/index.md), [Lvl 3 Power](stories/movies/Lvl-3-Power/index.md) |
 | [Love and Loss](themes/Love-and-Loss.md) | [Universal Saga](stories/movies/Universal-Saga/index.md), [The Lost Cafe](stories/movies/The-Lost-Cafe/index.md), [Gumsum Puppet](stories/short-films/Gumsum-Puppet/index.md) |
-| [Self-Worth](themes/Self-Worth.md) | [The Buried Gold](stories/short-films/The-Buried-Gold/index.md), [Poor Cleaner](stories/movies/007-Spy-Continue/characters/Poor-Cleaner.md) |
+| [Self-Worth](themes/Self-Worth.md) | [The Buried Gold](stories/short-films/The-Buried-Gold/index.md), [Poor Cleaner](stories/movies/007-Spy/characters/Poor-Cleaner.md) |
 | [Journey vs. Destination](themes/Journey-vs.-Destination.md) | [The Infinite Win](stories/short-films/The-Infinite-Win/index.md) |
 | [Memory and Alternate Realities](themes/Memory-and-Alternate-Realities.md) | [The Lost Cafe](stories/movies/The-Lost-Cafe/index.md) |
 | [Game as Power Allegory](themes/Game-as-Power-Allegory.md) | [Vyapar](stories/movies/Vyapar/index.md), [Lvl 3 Power](stories/movies/Lvl-3-Power/index.md), [Shoshinsha Card Realm](ideas/Shoshinsha-Card-Realm.md) |
-| [Surveillance and the Rogue Operative](themes/Surveillance-and-the-Rogue-Operative.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [007 Spy Continue](stories/movies/007-Spy-Continue/index.md) |
-| [Rags to Power](themes/Rags-to-Power.md) | [Poor Cleaner](stories/movies/007-Spy-Continue/characters/Poor-Cleaner.md) |
+| [Surveillance and the Rogue Operative](themes/Surveillance-and-the-Rogue-Operative.md) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [007 Spy Continue](stories/movies/007-Spy/index.md) |
+| [Rags to Power](themes/Rags-to-Power.md) | [Poor Cleaner](stories/movies/007-Spy/characters/Poor-Cleaner.md) |
 
 ---
 
@@ -222,4 +224,4 @@ last-modified: 2026-12-08
 
 ---
 
-*Last updated: 2026-12-08 | Wiki v1.31 | Total wiki pages: 148 | Raw idea files: 44*
+*Last updated: 2026-12-08 | Wiki v1.32 | Total wiki pages: 151 | Raw idea files: 44*

@@ -20,6 +20,7 @@ function copyFolderSync(from, to) {
   }
   const entries = fs.readdirSync(from, { withFileTypes: true });
   for (const entry of entries) {
+    if (entry.isDirectory() && entry.name === 'archive') continue;
     const fromPath = path.join(from, entry.name);
     const toPath = path.join(to, entry.name);
     if (entry.isDirectory()) {
