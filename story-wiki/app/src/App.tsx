@@ -12,6 +12,7 @@ import ScriptPage from "./pages/ScriptPage";
 import DossierPage from "./pages/DossierPage";
 import DossierCasePage from "./pages/DossierCasePage";
 import DossierCharacterPage from "./pages/DossierCharacterPage";
+import CivilPage from "./pages/CivilPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/dossier" element={<DossierPage />} />
             <Route path="/dossier/case/:id" element={<DossierCasePage />} />
             <Route path="/dossier/character/:id" element={<DossierCharacterPage />} />
+            <Route path="/civil" element={<CivilPage />} />
           </Route>
           <Route element={<ScriptsLayout />}>
             <Route path="/scripts" element={<ScriptsIndex />} />

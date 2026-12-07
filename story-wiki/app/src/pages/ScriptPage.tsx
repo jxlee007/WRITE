@@ -4,6 +4,7 @@ import { pagesBySlug, categoryIcons } from '@/data/wiki-generated';
 import { ScriptReader } from '@/components/scripts/ScriptReader';
 import { TreatmentReader } from '@/components/scripts/TreatmentReader';
 import { SpyDossierPortalCard } from '@/components/dossier/SpyDossierPortalCard';
+import { CivilPortalCard } from '@/components/civil/CivilPortalCard';
 import { ArrowLeft, FileText, BookOpen } from 'lucide-react';
 
 export default function ScriptPage() {
@@ -65,6 +66,7 @@ export default function ScriptPage() {
       </div>
 
       {script.project === '007-Spy' && <SpyDossierPortalCard variant="script" />}
+      {script.project === 'Civil Ser-vant' && <CivilPortalCard variant="script" />}
 
       {/* Script / Treatment content */}
       {script.contentMode === 'treatment' && script.proseSlug
