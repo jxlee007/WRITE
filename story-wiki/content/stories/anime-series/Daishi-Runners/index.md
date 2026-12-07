@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Daishi Runners — Story Index"
-version: 1.0
-last-modified: 2026-10-05
+version: 1.1
+last-modified: 2026-10-25
 status: Idea
 ---
 
@@ -27,8 +27,8 @@ Each Runner carries one elemental Disk, summoned through a specific emotional re
 
 | Runner | Element | Emotional Key | Origin | Status |
 |--------|---------|--------------|--------|--------|
-| Lead Runner | Fire *(or TBD)* | **Anger** — real, powerful, uncontrolled | TBD | To develop |
-| Runner 2 | Water | TBD | TBD | To develop |
+| Lead Runner (Ocus) | Fire | **Anger → Calmness** (Zuko arc, Rengoku backbone) | TBD | [[Lead-Runner]] |
+| Runner 2 (Water) | Water | TBD — precision/control theme | Main family rebel from secret water village; most technically refined fighter | [[Water-Runner]] |
 | Runner 3 | Air | TBD | TBD | To develop |
 | Runner 4 | Earth | TBD | TBD | To develop |
 | Runner 5 (Wildcard) | Pure Malleable Energy | **Mortal Terror → Autonomic Tunnel-Vision** | Outsider artisan; naturally channels lost Daishi ancestor titan | [[Wildcard-Runner]] |
@@ -97,8 +97,15 @@ Inspired by Demon Slayer's Twelve Kizuki structure. Each sub-villain is a dark m
 - Performing the ritual unshielded (no master present) exposes the practitioner to ambient evil energy
 - Night = peak evil energy — worst time for an unshielded ritual
 - A corrupted Disk can be freed if the original emotion overpowers the bound evil energy (proven by Dragger's ending)
-- Disk power that exceeds normal range can permanently block/eliminate evil — not just suppress (new, proven once)
-- *(More rules to be established)*
+- Disk power that exceeds normal range can permanently block/eliminate evil — not just suppress (proven once)
+
+### The Old Age / New Age Discovery Layer
+
+> **Old Age:** The Daishi clan restricted the art to a small circle. Rare exceptional individuals occasionally discovered alternate Disk mechanics — day/night duality, spirit projection, shadow transport — but there were too few of them and too little proof. The establishment labelled these finds *"humor of the exceptionals"* and dismissed them.
+>
+> **New Age:** The Grand Master opens the art to all of society. More practitioners = more exceptionals = multiple independent proofs of the same discoveries. The rumors become confirmed reality.
+>
+> **The irony:** The clan's gatekeeping didn't protect the art. It suppressed its own depth. The art was always capable of more than they knew.
 
 ---
 

@@ -1,228 +1,115 @@
-# AGENTS.md — Prose & Versioning Extension
+# agents.md — Entry Point for Agent Rules
 
-> This file extends [CLAUDE.md](CLAUDE.md).
-> Read CLAUDE.md first — it defines the base schema (INGEST, QUERY, LINT, page formats, conventions).
-> This file adds the prose layer on top of that foundation.
+This file is the entry point. It tells humans and AI agents which rules apply and where to find them.
 
----
+## Rule Files
 
-## How the Two Files Relate
+| File | Purpose | Read when |
+|------|---------|-----------|
+| [CRAFT-AGENTS.md](CRAFT-AGENTS.md) | Creative craft: structure, prose style, screenwriting, coaching | Drafting, revising, or giving feedback on story content |
+| [PROSE-VERSIONING.md](PROSE-VERSIONING.md) | Versioning, drift tracking, infra and prose workflow | Editing any wiki page, scene, or character file |
+| [CLAUDE.md](CLAUDE.md) | Wiki operations: INGEST, QUERY, LINT, page formats | Creating or maintaining wiki pages |
 
-| File | Covers | Layer |
-|------|--------|-------|
-| `CLAUDE.md` | Wiki operations, page templates, conventions | **Infra** — reference knowledge |
-| `AGENTS.md` (this file) | Prose writing, versioning, drift tracking | **Prose** — actual writing output |
+Precedence: `PROSE-VERSIONING.md` governs file structure and versioning. `CRAFT-AGENTS.md` governs writing quality. When they conflict on file handling, follow `PROSE-VERSIONING.md`.
 
-The infra layer (CLAUDE.md) must always be stable and correct before prose (this file) is written against it. Changes to infra must be tracked so prose can stay in sync.
+## Hard Rules
 
----
+- **Don't** edit an infra page without bumping its `version` and logging the change in `prose/_changes.md`.
+- **Don't** write prose against an infra page without recording its version in `infra-baseline`.
+- **Don't** commit a file that has no `version` or `last-modified` in its frontmatter.
+- **Don't** edit files in `raw-sources/`. They are immutable.
+- **Don't** create two files whose names differ only by case.
 
-## Three-Stage Flow
+## Project Structure
 
-```
-raw-sources/          →    story-wiki/content/         →    prose/
-(raw-idea)                 (infra — CLAUDE.md rules)        (prose — AGENTS.md rules)
-immutable                  versioned, logged                 versioned, drift-tracked
-Notion exports,            index.md, characters/,           _outline.md, scenes/,
-rough notes                themes/, world/                   _changes.md
-```
+/
+├── agents.md ← this file (entry point)
+├── CRAFT-AGENTS.md ← craft framework
+├── PROSE-VERSIONING.md ← versioning and drift rules
+├── CLAUDE.md ← wiki operations
+├── assets/ ← images and reference art
+├── raw-sources/ ← immutable raw notes (do not edit)
+├── raw-res/ ← research and reference material
+├── story-wiki/
+│ ├── content/ ← wiki source (markdown)
+│ │ ├── stories/ ← per-story folders
+│ │ │ └── [category]/[Story]/
+│ │ │ ├── index.md
+│ │ │ ├── characters/
+│ │ │ ├── ideas/
+│ │ │ └── prose/
+│ │ │ ├── _outline.md
+│ │ │ ├── _changes.md
+│ │ │ └── scenes/
+│ │ ├── themes/ techniques/ world/ analyses/
+│ │ ├── index.md ← wiki catalog
+│ │ └── log.md ← operations log
+│ ├── app/ ← web app (Node, npm)
+│ └── scripts/
+│ └── build-wiki.mjs ← regenerates wiki-generated.ts
+└── .github/workflows/
+└── deploy-storypedia.yml ← GitHub Pages deploy
 
-Each stage feeds the next. Prose is always written *against* a known infra version.
 
----
+## Build and Setup
 
-## Folder Structure Per Story
+Run from the repository root unless noted.
 
-```
-story-wiki/content/stories/[category]/[Story-Name]/
-├── index.md              ← infra (CLAUDE.md rules)
-├── characters/           ← infra (CLAUDE.md rules)
-│   └── Character-Name.md
-├── ideas/                ← infra (between raw-idea and wiki)
-│   └── concept-note.md
-└── prose/                ← prose (AGENTS.md rules)
-    ├── _outline.md       ← scene queue and status
-    ├── _changes.md       ← infra change log (drift tracker)
-    └── scenes/
-        ├── 001-scene-slug.md
-        └── 002-scene-slug.md
-```
+```bash
+# Wiki data: regenerate app data from content/
+cd story-wiki
+node scripts/build-wiki.mjs
 
----
-
-## File Versioning (Strict — applies to ALL files)
-
-Every file — both infra and prose — must carry version metadata in YAML frontmatter.
-
-### Format
-```yaml
-version: 1.0
-last-modified: YYYY-MM-DD
-```
-
-### Rules
-- `version` must be bumped on every substantive edit — **no exceptions**
-- `last-modified` must reflect the actual date of the change
-- Version format: `MAJOR.MINOR`
-  - `MINOR` bump (`1.0 → 1.1`): additions, clarifications, minor corrections
-  - `MAJOR` bump (`1.x → 2.0`): rewrites, structural changes, canon reversals, power set changes
-- An unversioned edit is an untracked edit — treat it as unreliable
-
-### Infra Frontmatter (extends CLAUDE.md page templates)
-All infra pages (story index, characters, themes, world, techniques) must add to their existing frontmatter:
-```yaml
----
-layout: default
-title: "[Page Title]"
-version: 1.0
-last-modified: YYYY-MM-DD
----
+# Web app: install and build (from story-wiki/app)
+cd story-wiki/app
+npm ci
+npm run build
 ```
 
----
+Deployment runs automatically on push to `main` when `story-wiki/**` changes. The build output goes to `story-wiki/app/dist`, and `404.html` is a copy of `index.html`.
 
-## Operations (extends CLAUDE.md operations)
+## Style and Grammar Lint
 
-### WRITE
-When working on prose for a story:
-1. Read the story's `index.md` + all referenced character/world pages (infra layer)
-2. Note the current `version` of each infra page you are writing against
-3. Read `prose/_outline.md` — create it if it doesn't exist yet
-4. Write or continue a scene in `prose/scenes/`; populate `infra-baseline` in frontmatter
-5. After writing, mark scene status in `prose/_outline.md`
+Apply these checks to all prose and wiki pages before commit.
 
-### INFRA-CHANGE
-When any infra page (character, story index, world, theme) is modified:
-1. Bump the file's `version` in frontmatter — **mandatory before saving**
-   - Minor: `1.0 → 1.1` | Major (canon change): `1.x → 2.0`
-2. Update `last-modified` to today's date
-3. Log the change in the story's `prose/_changes.md`:
+**Prose (scene files):**
+- Remove filter words: *saw, felt, thought, noticed, seemed, wondered*. See `CRAFT-AGENTS.md` §2.
+- Use Deep POV. Show physical reactions, not labels such as "she was sad."
+- Keep dialogue free of on-the-nose exposition.
+
+**Wiki and infra pages:**
+- Use `[[WikiLinks]]` or relative Markdown links. Do not use raw path strings.
+- Use one H1 per page. The build script uses it as the title.
+- Keep frontmatter valid YAML with `version` and `last-modified`.
+
+**Recommended automated checks (not yet confirmed in this repo):**
+- `markdownlint` for structure and heading rules.
+- `vale` with a prose style rule set for filter words and passive voice.
+- A grammar checker such as `LanguageTool` for spelling and grammar.
+
+## Checks That Must Pass Before a Commit
+
+1. `node scripts/build-wiki.mjs` runs without errors.
+2. `npm run build` in `story-wiki/app` succeeds.
+3. Every changed infra file has a bumped `version` and a new `last-modified` date.
+4. Every infra change has an entry in the story's `prose/_changes.md`.
+5. PROSE-SYNC has been run for any MAJOR infra bump. Flagged scenes are updated or marked `📋 Review`.
+6. Every changed scene has `version`, `status`, and `infra-baseline` in frontmatter.
+7. No `raw-sources/` files are modified.
+8. No new files differ from an existing file only by case.
+
+## How to Review a Single Change
+
+1. **Identify the file type.** Infra, prose, or wiki page. Apply the matching rules above.
+2. **Check versioning.**
+   ```bash
+   git diff --stat
+   git diff -- <file>
    ```
-   ## [YYYY-MM-DD] [filename] v[old] → v[new]
-   - What changed: [description of the edit]
-   - Prose impact: [which story elements or scenes may be affected]
-   - Scenes to review: [001, 004] or "none yet"
-   ```
-4. Create `prose/_changes.md` if it doesn't exist yet
-
-### PROSE-SYNC
-Run this after any INFRA-CHANGE to detect drift in prose:
-1. For each scene file in `prose/scenes/`, read its `infra-baseline` field
-2. Compare each baseline version against the current version of that infra file
-3. Flag any scene where `current infra version > scene's baseline version`
-4. Output a drift report:
-   ```
-   DRIFT REPORT — [Story Name] — [date]
-   ─────────────────────────────────────
-   scenes/001-slug.md — DRIFT DETECTED
-     Sato.md: scene baseline v1.0 | current v2.0 → review required
-   
-   scenes/003-slug.md — OK (all baselines match current)
-   ```
-5. After reviewing and updating each flagged scene:
-   - Bump the scene's `infra-baseline` to match current infra versions
-   - Bump the scene's own `version`
-
----
-
-## File Templates
-
-### Prose Scene (`prose/scenes/NNN-slug.md`)
-```markdown
----
-scene: NNN
-title: "[Scene Title]"
-version: 1.0
-last-modified: YYYY-MM-DD
-status: draft | revised | locked
-infra-baseline:
-  "characters/Character-Name.md": 1.0
-  "characters/Other-Character.md": 1.0
-  "world/World-Page.md": 1.0
----
-
-# Scene NNN — [Title]
-
-**Location:** [where this takes place]
-**Characters:** [who appears]
-**Purpose:** [what this scene accomplishes narratively]
-
----
-
-[prose begins here]
-```
-
-### Prose Outline (`prose/_outline.md`)
-```markdown
----
-version: 1.0
-last-modified: YYYY-MM-DD
----
-
-# [Story Title] — Scene Outline
-
-| # | Scene | Status | Notes |
-|---|-------|--------|-------|
-| 001 | [Scene title] | ⬜ Todo | |
-| 002 | [Scene title] | 🔄 Draft | |
-| 003 | [Scene title] | ✅ Locked | |
-
-## Arc Notes
-[Any high-level notes about intended story shape, episode groupings, etc.]
-```
-
-**Scene status key:**
-- `⬜ Todo` — not yet written
-- `🔄 Draft` — written, not reviewed for drift
-- `📋 Review` — flagged by PROSE-SYNC, needs update
-- `✅ Locked` — written, drift-checked, considered stable
-
-### Infra Change Log (`prose/_changes.md`)
-```markdown
----
-version: 1.0
-last-modified: YYYY-MM-DD
----
-
-# [Story Title] — Infra Change Log
-
-> Append-only. Every infra edit that may affect prose must be logged here.
-> Written by: INFRA-CHANGE operation. Read by: PROSE-SYNC operation.
-
----
-
-## [YYYY-MM-DD] [filename] v[old] → v[new]
-- **What changed:** [description]
-- **Prose impact:** [how this may affect existing scenes]
-- **Scenes to review:** [001, 003] or "none yet"
-```
-
----
-
-## Drift Loop (How It All Works Together)
-
-```
-1. Edit Sato.md (v1.0 → v2.0) [INFRA-CHANGE]
-        ↓
-2. Log in prose/_changes.md:
-   "power set changed — review scenes 001, 004"
-        ↓
-3. Run PROSE-SYNC:
-   scene 001 baseline: Sato v1.0 | current: v2.0 → DRIFT
-   scene 004 baseline: Sato v1.0 | current: v2.0 → DRIFT
-        ↓
-4. Update scene 001 prose if needed
-   Bump scene 001: infra-baseline Sato → v2.0, scene version 1.0 → 1.1
-        ↓
-5. PROSE-SYNC re-run: scene 001 — OK
-```
-
----
-
-## Conventions (extends CLAUDE.md conventions)
-
-- Every infra file must have `version` and `last-modified` in frontmatter
-- Every prose file must have `version`, `last-modified`, `status`, and `infra-baseline`
-- INFRA-CHANGE is always logged in `prose/_changes.md` — no silent edits
-- PROSE-SYNC must be run after any major infra change (MAJOR version bump)
-- `locked` scenes are not exempt from PROSE-SYNC — lock is re-evaluated after drift
+   Confirm the `version` field changed and follows `MAJOR.MINOR` rules.
+3. **Check the log.** Open `prose/_changes.md` and confirm an entry exists for the change.
+4. **Check drift.** If the change is infra, list scenes whose `infra-baseline` points to the old version. Mark them for review.
+5. **Check style.** Run the style checks on changed prose. Confirm no filter words or unlinked paths were added.
+6. **Check build.** Run the build commands. A broken link or bad frontmatter usually fails here.
+7. **Check meaning.** Confirm the change matches the character, world, or scene intent. Flag canon changes for a MAJOR bump.
+8. **Record the verdict.** Approve, request changes, or mark the scene `📋 Review`.

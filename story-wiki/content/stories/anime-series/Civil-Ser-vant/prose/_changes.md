@@ -1,6 +1,6 @@
 ---
-version: 1.9
-last-modified: 2026-08-25
+version: 2.0
+last-modified: 2026-10-27
 ---
 
 # Civil Ser-vant — Infra Change Log
@@ -116,4 +116,11 @@ last-modified: 2026-08-25
 ## [2026-08-25] characters/Tremor.md v1.2 → v1.3
 - **What changed:** Guild intermediary confirmed as one-scene catalyst — structurally necessary to create the Tremor/Protagonist introduction, does not recur. Noted inline in the First Contact section.
 - **Prose impact:** Do not write the Guild intermediary as a recurring character. They deliver the message and disappear. Their only function is the hinge that opens the door.
+- **Scenes to review:** none
+
+---
+
+## [2026-10-27] prose/teaser-the-faultline.md — NEW FILE v1.0
+- **What changed:** Created 60-second proof-of-concept teaser production sheet & AI video prompts for "The Faultline". Covers Downstack Old Delhi surveillance, Upstack data monolith, Venus terminal breach, and Tremor's Nanotech Thrust Arm seismic strike.
+- **Prose impact:** Canon visual aesthetic and shot language established for short-form video generation (6 shots @ 10s = 90 credits).
 - **Scenes to review:** none
