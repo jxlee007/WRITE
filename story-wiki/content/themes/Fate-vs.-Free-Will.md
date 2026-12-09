@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Fate vs. Free Will"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Fate vs. Free Will

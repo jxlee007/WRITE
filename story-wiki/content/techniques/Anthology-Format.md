@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Anthology Format"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Anthology Format

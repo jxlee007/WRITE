@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "log"
-version: 1.33
-last-modified: 2026-12-08
+version: 1.34
+last-modified: 2026-12-09
 ---
 
 # Story Wiki — Operations Log
@@ -495,3 +495,15 @@ last-modified: 2026-12-08
 - Added frontmatter (`v1.0`) to `ideas/CIVIL-Spirits-consolidated-context.md`; fixed broken `./prose/*.md` links and bumped `Civil-Ser-vant/index.md` (`v3.1 → v3.2`), `prose/_changes.md` (`v2.0 → v2.1`), and `PROSE-SYNC` on `draft-scene-001-gaps-in-the-rhythm.md` (`v1.5 → v1.6`).
 - Fixed broken `../stories/Civil-Ser-vant.md` links in `Cross-Story-Patterns.md` (`v1.1`), `Dual-World-Structure.md` (`v1.1`), `The-Chosen-One's-Burden.md` (`v1.1`), `Faction-Politics-in-Sci-Fi.md` (`v1.2`), and `Father's-Legacy-as-Protagonist's-Burden.md` (`v1.2`).
 - `story-wiki/content/index.md` & `log.md` — bumped `version: 1.32 → 1.33` and registered the unified `Civil Ser-vant` cast, KB, and GVD.
+
+---
+
+## [2026-12-09] workflow | Phase 0 Book Production Pipeline, Canon Sheets & Hygiene Sync
+
+**Action:** Built automated prose linting (`story-wiki/scripts/lint-prose.mjs`) and publishable `.md`/`.txt` manuscript compiler (`story-wiki/scripts/compile-books.mjs`) outputting to `novels/`, standardized frontmatter across legacy infra pages, created Canon Decision Sheets for *The Sword Fallen for a Heart* and *Universal Saga*, and scaffolded `prose/_outline.md` and `prose/_changes.md` across all active stories.
+
+**Updates:**
+- Created `story-wiki/scripts/lint-prose.mjs` (`PROSE-SYNC` drift detector, YAML frontmatter/H1/case-safety validator, Deep POV filter-word & placeholder scanner) and `story-wiki/scripts/compile-books.mjs` (clean `.md` and `.txt` manuscript/screenplay compiler honoring Screenplay-First rules for `short-films/` and `speculative/`). Added `prose:lint` and `books:compile` scripts to `story-wiki/app/package.json` and UTF-8 BOM stripping to `story-wiki/scripts/build-wiki.mjs`.
+- Standardized `version: 1.0` and `last-modified: 2026-12-09` across 64 unversioned legacy infra files plus `Daishi-Runners/ideas/story-dev-tracker.md`, repaired `Universal-Saga` relative Markdown links, fixed `Civil-Ser-vant/ideas/CIVIL-Spirits-consolidated-context.md` (`v1.0 → v1.1`) single-H1 compliance, fixed `Lvl-3-Power/ideas/refine.md` (`v3.7 → v3.8`) H1 heading, and synced `Civil-Ser-vant/prose/teaser-the-faultline.md` (`v1.0 → v1.1`, `index.md: 3.1 → 3.2`).
+- Created `stories/movies/The-Sword-Fallen-for-a-Heart/ideas/sword-fallen-canon-decisions.md` (`v1.0`, linked from `index.md` `v1.0 → v1.1`) and `stories/movies/Universal-Saga/ideas/universal-saga-canon-decisions.md` (`v1.0`).
+- Scaffolded missing `prose/_outline.md` (16 stories) and `prose/_changes.md` (15 stories), bumping `log.md` `v1.33 → v1.34`.

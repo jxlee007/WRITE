@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
+import { Check, Copy } from 'lucide-react';
 import type { Script } from '@/data/scripts';
 
 interface Props {
@@ -16,6 +17,53 @@ function extractText(children: ReactNode): string {
     return extractText((children as { props: { children?: ReactNode } }).props.children);
   }
   return '';
+}
+
+function PromptPreBlock({ children }: { children: ReactNode }) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  const handleCopy = () => {
+    const text = extractText(children).replace(/\n$/, '');
+    if (!navigator.clipboard?.writeText) return;
+    void navigator.clipboard.writeText(text).then(() => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+      setCopied(true);
+      timerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        timerRef.current = null;
+      }, 1800);
+    }).catch(() => {});
+  };
+
+  return (
+    <div className="relative my-4 w-full max-w-full min-w-0">
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? 'Prompt copied' : 'Copy prompt'}
+        title={copied ? 'Copied' : 'Copy prompt'}
+        className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded border border-border/70 bg-background/85 px-2 py-1 text-[11px] font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+      >
+        {copied ? (
+          <>
+            <Check className="w-3 h-3 text-primary" />
+            <span className="text-primary">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="w-3 h-3" />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+      <pre className="w-full max-w-full rounded-lg border border-primary/25 bg-card/90 p-4 pr-20 font-mono text-sm sm:text-[15px] leading-relaxed text-foreground/95 whitespace-pre-wrap break-words overflow-x-auto">
+        {children}
+      </pre>
+    </div>
+  );
 }
 
 // Parse script content into styled blocks
@@ -78,27 +126,27 @@ export function ScriptReader({ script }: Props) {
 
   if (isMarkdown) {
     return (
-      <div className="script-reader max-w-2xl mx-auto font-mono text-sm leading-relaxed space-y-4">
+      <div className="script-reader w-full min-w-0 max-w-4xl mx-auto font-mono leading-relaxed space-y-4 overflow-x-hidden">
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkBreaks]}
           components={{
             h1: ({ children }) => (
-              <h1 className="text-center font-bold text-foreground uppercase tracking-widest pt-8 pb-4 text-sm border-b border-border/30 mb-6">
+              <h1 className="text-center font-bold text-foreground uppercase tracking-widest pt-8 pb-4 text-base sm:text-lg border-b border-border/30 mb-6">
                 {children}
               </h1>
             ),
             h2: ({ children }) => (
-              <h2 className="text-primary font-bold uppercase tracking-wide pt-6 pb-2 text-xs border-b border-primary/20 mb-2 mt-6">
+              <h2 className="text-primary font-bold uppercase tracking-wide pt-6 pb-2 text-sm sm:text-base border-b border-primary/20 mb-2 mt-6">
                 {children}
               </h2>
             ),
             h3: ({ children }) => (
-              <h3 className="text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-1 text-xs border-b border-primary/10 mb-2 mt-4">
+              <h3 className="text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-1 text-sm border-b border-primary/10 mb-2 mt-4">
                 {children}
               </h3>
             ),
             h4: ({ children }) => (
-              <h4 className="text-foreground font-semibold pt-3 pb-1 text-xs uppercase tracking-wide">
+              <h4 className="text-foreground font-semibold pt-3 pb-1 text-sm uppercase tracking-wide">
                 {children}
               </h4>
             ),
@@ -107,19 +155,19 @@ export function ScriptReader({ script }: Props) {
               const isChar = /^[A-Z][A-Z\s.'()-]+$/.test(text.trim()) && text.trim().length < 60 && !text.trim().startsWith('A ') && !text.trim().startsWith('THE ');
               if (isChar) {
                 return (
-                  <p className="text-center text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-0.5 text-xs">
+                  <p className="text-center text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-0.5 text-sm">
                     {children}
                   </p>
                 );
               }
               if (/^\(.*\)$/.test(text.trim())) {
                 return (
-                  <p className="text-center text-muted-foreground italic text-xs pb-0.5">
+                  <p className="text-center text-muted-foreground italic text-sm pb-0.5">
                     {children}
                   </p>
                 );
               }
-              return <p className="text-foreground/90 py-0.5">{children}</p>;
+              return <p className="text-foreground/90 py-0.5 break-words">{children}</p>;
             },
             ul: ({ children }) => (
               <ul className="list-disc list-inside pl-4 space-y-1 my-2">
@@ -127,10 +175,26 @@ export function ScriptReader({ script }: Props) {
               </ul>
             ),
             li: ({ children }) => (
-              <li className="text-foreground/80 py-0.5">
+              <li className="text-foreground/80 py-0.5 break-words">
                 {children}
               </li>
             ),
+            pre: ({ children }) => <PromptPreBlock>{children}</PromptPreBlock>,
+            code: ({ className, children }) => {
+              const isFenced = Boolean(className?.includes('language-')) || String(children).includes('\n');
+              if (isFenced) {
+                return (
+                  <code className="block font-mono text-inherit bg-transparent p-0 whitespace-pre-wrap break-words">
+                    {children}
+                  </code>
+                );
+              }
+              return (
+                <code className="px-1.5 py-0.5 rounded bg-muted text-primary font-mono text-[0.88em] break-words">
+                  {children}
+                </code>
+              );
+            },
             strong: ({ children }) => (
               <strong className="text-primary font-semibold">{children}</strong>
             ),
@@ -204,36 +268,36 @@ export function ScriptReader({ script }: Props) {
   }
 
   return (
-    <div className="script-reader max-w-2xl mx-auto font-mono text-sm leading-relaxed space-y-0">
+    <div className="script-reader w-full min-w-0 max-w-4xl mx-auto font-mono leading-relaxed space-y-0 overflow-x-hidden">
       {lines.map((line, i) => {
         switch (line.type) {
           case 'scene-heading':
             return (
-              <p key={i} className="text-primary font-bold uppercase tracking-wide pt-6 pb-2 text-xs border-b border-primary/20 mb-2">
+              <p key={i} className="text-primary font-bold uppercase tracking-wide pt-6 pb-2 text-sm border-b border-primary/20 mb-2">
                 {line.text}
               </p>
             );
           case 'direction-major':
             return (
-              <p key={i} className="text-center font-bold text-foreground uppercase tracking-widest py-4 text-xs">
+              <p key={i} className="text-center font-bold text-foreground uppercase tracking-widest py-4 text-sm">
                 {line.text}
               </p>
             );
           case 'on-screen':
             return (
-              <p key={i} className="text-accent italic pl-8 pr-8 py-1 text-xs bg-accent/5 rounded my-2">
+              <p key={i} className="text-accent italic pl-8 pr-8 py-1.5 text-sm bg-accent/5 rounded my-2">
                 {line.text}
               </p>
             );
           case 'character':
             return (
-              <p key={i} className="text-center text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-0.5 text-xs">
+              <p key={i} className="text-center text-primary/90 font-semibold uppercase tracking-wider pt-4 pb-0.5 text-sm">
                 {line.text}
               </p>
             );
           case 'parenthetical':
             return (
-              <p key={i} className="text-center text-muted-foreground italic text-xs pb-0.5">
+              <p key={i} className="text-center text-muted-foreground italic text-sm pb-0.5">
                 {line.text}
               </p>
             );
@@ -245,13 +309,13 @@ export function ScriptReader({ script }: Props) {
             );
           case 'note':
             return (
-              <p key={i} className="text-muted-foreground italic text-xs bg-muted/30 rounded p-3 my-4 border border-border/50">
+              <p key={i} className="text-muted-foreground italic text-sm bg-muted/30 rounded p-3.5 my-4 border border-border/50">
                 {line.text}
               </p>
             );
           case 'action-beat':
             return (
-              <p key={i} className="text-foreground/80 pl-4 py-0.5 text-xs">
+              <p key={i} className="text-foreground/85 pl-4 py-0.5 text-sm">
                 {line.text}
               </p>
             );

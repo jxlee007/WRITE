@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Grand-Emo Storm"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Grand-Emo Storm

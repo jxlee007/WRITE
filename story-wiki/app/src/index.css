@@ -22,7 +22,7 @@
     --secondary-foreground: 0 0% 90%;
 
     --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 55%;
+    --muted-foreground: 0 0% 64%;
 
     --accent: 180 100% 50%;
     --accent-foreground: 0 0% 4%;
@@ -48,6 +48,10 @@
     --wiki-link: 155 100% 50%;
     --wiki-heading: 180 100% 50%;
     --wiki-border-glow: 155 100% 50%;
+
+    --reading-size: clamp(1rem, 0.93rem + 0.34vw, 1.14rem);
+    --reading-leading: 1.78;
+    --script-size: clamp(0.95rem, 0.9rem + 0.24vw, 1.06rem);
   }
 }
 
@@ -56,9 +60,14 @@
     @apply border-border;
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground font-serif;
     font-family: "Lora", Georgia, serif;
+    overflow-x: clip;
   }
 
   h1,
@@ -104,26 +113,36 @@
 
 /* Wiki content styles */
 .wiki-content h1 {
-  @apply text-3xl font-bold mb-6 pb-2 border-b border-border;
+  @apply font-bold mb-6 pb-2 border-b border-border;
+  font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.35rem);
+  line-height: 1.25;
   color: hsl(var(--wiki-heading));
 }
 .wiki-content h2 {
-  @apply text-2xl font-semibold mt-8 mb-4 pb-1 border-b border-border/50;
+  @apply font-semibold mt-9 mb-4 pb-1.5 border-b border-border/50;
+  font-size: clamp(1.3rem, 1.12rem + 0.65vw, 1.7rem);
+  line-height: 1.32;
   color: hsl(var(--wiki-heading));
 }
 .wiki-content h3 {
-  @apply text-xl font-medium mt-6 mb-3;
-  color: hsl(var(--wiki-heading) / 0.85);
+  @apply font-medium mt-7 mb-3;
+  font-size: clamp(1.08rem, 0.98rem + 0.35vw, 1.3rem);
+  line-height: 1.4;
+  color: hsl(var(--wiki-heading) / 0.88);
 }
 .wiki-content p {
-  @apply mb-4 leading-relaxed text-foreground/90;
+  @apply mb-5 text-foreground/90;
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
 }
 .wiki-content ul,
 .wiki-content ol {
-  @apply mb-4 pl-6;
+  @apply mb-5 pl-6;
 }
 .wiki-content li {
-  @apply mb-1.5 leading-relaxed;
+  @apply mb-2 text-foreground/90;
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
 }
 .wiki-content ul li {
   list-style-type: "› ";
@@ -132,7 +151,9 @@
   list-style-type: decimal;
 }
 .wiki-content blockquote {
-  @apply border-l-2 pl-4 my-4 italic;
+  @apply border-l-2 pl-4 my-5 italic;
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
   border-color: hsl(var(--primary));
   color: hsl(var(--muted-foreground));
 }
@@ -140,11 +161,22 @@
   color: hsl(var(--foreground));
   font-weight: 600;
 }
-.wiki-content code {
-  @apply px-1.5 py-0.5 rounded text-sm;
+.wiki-content :not(pre) > code {
+  @apply px-1.5 py-0.5 rounded;
+  font-size: 0.85em;
   font-family: "JetBrains Mono", monospace;
   background: hsl(var(--muted));
   color: hsl(var(--primary));
+}
+.wiki-content pre code,
+.script-reader pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
 }
 .wiki-content a {
   color: hsl(var(--wiki-link));
@@ -163,8 +195,14 @@
 /* ─── Treatment document styles ─────────────────────────────────────────────── */
 .treatment-prose p {
   font-family: "Lora", Georgia, serif;
+  font-size: var(--reading-size);
   line-height: 1.85;
   letter-spacing: 0.01em;
+}
+
+.script-reader {
+  font-size: var(--script-size);
+  line-height: 1.72;
 }
 
 /* ─── Print / PDF Export ────────────────────────────────────────────────────── */

@@ -1,11 +1,11 @@
 ---
 layout: default
 title: "Civil Ser-vant — The Faultline (60s Teaser Production Sheet)"
-version: 1.0
-last-modified: 2026-10-27
+version: 1.1
+last-modified: 2026-12-09
 status: locked
 infra-baseline:
-  "index.md": 3.1
+  "index.md": 3.2
   "characters/Tremor.md": 1.3
   "characters/Venus.md": 1.0
 ---

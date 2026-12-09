@@ -1,6 +1,6 @@
 ---
-version: 2.1
-last-modified: 2026-12-08
+version: 2.2
+last-modified: 2026-12-09
 ---
 
 # Civil Ser-vant — Infra Change Log
@@ -130,4 +130,11 @@ last-modified: 2026-12-08
 ## [2026-12-08] CIVIL-main Archive Ingestion & Cast Expansion (`index.md` v3.2)
 - **What changed:** Archived `a:\WRITE\civil\CIVIL-main` into `assets/civil/archive/`, harmonized nomenclature as **The Mesh (Kernel: CIVILNET)**, ingested `ideas/CIVIL-Knowledge-Base.md` (`v1.0`) and `ideas/Game-Vision-Document.md` (`v1.0`), added frontmatter (`v1.0`) to `ideas/CIVIL-Spirits-consolidated-context.md`, fixed broken `./prose/*.md` links in `index.md`, and created dedicated character pages (`The-Awakened.md`, `Craze.md` linked to `[[EXPECT-0]]` & `[[Subject-Alpha]]`, `Admiral-R.md`, `The-Scientist.md`, `The-Assistant.md`, `Nano-Spark.md`, `Scout.md`, `Warden.md`, `Rigger.md`, `Mouthpiece.md`, `Triplets.md`).
 - **Prose impact:** `PROSE-SYNC` audited `prose/scenes/draft-scene-001-gaps-in-the-rhythm.md` (`v1.5 → v1.6`); scene beats align with `The Awakened`, `Craze (Badge 007)`, `Assistant`, and `CCC` patrol timings, and `infra-baseline` was updated to `index.md` `v3.2`, `The-Awakened.md` `v1.0`, `Craze.md` `v1.0`, and `EXPECT-0.md` `v1.1`.
+- **Scenes to review:** none — synchronized cleanly.
+
+---
+
+## [2026-12-09] Phase 0 Hygiene Sync (`CIVIL-Spirits-consolidated-context.md` v1.1, `teaser-the-faultline.md` v1.1)
+- **What changed:** Demoted nested `# SECTION 1/2` and `# NOTES` headings to `##` in `ideas/CIVIL-Spirits-consolidated-context.md` (`v1.0 → v1.1`) to satisfy the single-H1 rule; verified `prose/teaser-the-faultline.md` shots 1–6 against `index.md` `v3.2` and bumped `teaser-the-faultline.md` (`v1.0 → v1.1`, `infra-baseline` `"index.md": 3.2`).
+- **Prose impact:** None — nomenclature and cast already aligned with `v3.2`.
 - **Scenes to review:** none — synchronized cleanly.

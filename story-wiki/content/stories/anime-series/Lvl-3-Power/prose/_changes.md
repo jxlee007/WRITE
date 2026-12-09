@@ -1,6 +1,6 @@
 ---
-version: 1.45
-last-modified: 2026-07-19
+version: 1.46
+last-modified: 2026-12-09
 ---
 
 # Lvl 3 Power — Infra Change Log
@@ -358,7 +358,10 @@ last-modified: 2026-07-19
   - *Snipe Trap:* The long-range finger-wink sniping is designed to frustrate and bait opponents into rushing her.
   - *H2H Dominance:* Once opponents close the distance, she closes her parasol and decimates them in point-blank H2H combat using their own physical momentum to shatter their bones, or discharging massive point-blank kinetic explosions through light, polite physical touches.
 - **Prose impact:** Refines her combat psychology and domain application. It subverts the traditional sniper archetype (which is typically weak up close) by turning close range into her most lethal zone. Explains why the King of Hearts (also an Inner Realm user) was so formidable in Null Realm H2H combat.
-- **Scenes to review:** Phase 4 final battle (where three of the six high-ranking opponents attempt to rush her and are decimated in H2H combat).
+## 2026-12-09 Phase 0 Frontmatter & Heading Hygiene
+- **What changed:** Added single H1 heading (`# Prequel — World Mechanics: Realm of Shads`) to `ideas/refine.md` (`v3.7 → v3.8`); initialized missing `version: 1.0` and `last-modified: 2026-12-09` frontmatter on `Chains-of-Fate.md`, `Dr-Shark.md`, `Grand-Emo-Storm.md`, `Master-Shin.md`, `Pentartist.md`, `Rollnado.md`, `Thief.md`, `ideas/Grandmasters-Watching-Hiraku.md`, `ideas/Phantom-Light-Force.md`, and `ideas/Shoshinsha-Card-Realm.md`.
+- **Prose impact:** `PROSE-SYNC` can now resolve `Grand-Emo-Storm.md` (`v1.0`). `draft-scene-001-storm-of-changes.md` remains flagged for minor review against `Sato.md` (`v1.0 → v1.2`).
+- **Scenes to review:** `001` (`Sato.md` drift only).
 
 
 

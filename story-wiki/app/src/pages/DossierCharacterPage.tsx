@@ -55,7 +55,7 @@ export default function DossierCharacterPage() {
 
   return (
     <div className="flex-1 min-w-0 flex justify-center">
-      <div className="flex-1 max-w-5xl px-6 sm:px-10 py-8 min-w-0">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10 min-w-0">
         {/* Top Breadcrumbs */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
@@ -142,7 +142,7 @@ export default function DossierCharacterPage() {
               </h1>
               <p className="font-mono text-sm text-accent mb-4">{char.role}</p>
 
-              <p className="font-serif text-base text-foreground/85 leading-relaxed mb-5">
+            <p className="font-serif text-base sm:text-[17px] text-foreground/90 leading-relaxed mb-5">
                 <RedactedText text={char.profile.bio} forceReveal={declassifyAll} />
               </p>
 
@@ -217,7 +217,7 @@ export default function DossierCharacterPage() {
                       <RedactedText text={item.title} forceReveal={declassifyAll} />
                     </span>
                   </div>
-                  <p className="font-serif text-sm text-foreground/80 leading-relaxed">
+                  <p className="font-serif text-sm sm:text-[15px] text-foreground/85 leading-relaxed">
                     <RedactedText text={item.desc} forceReveal={declassifyAll} />
                   </p>
                 </div>

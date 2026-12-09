@@ -1,11 +1,13 @@
 ---
 layout: default
 title: "Thoulien Multiour"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Thoulien Multiour
 
-**Appears In:** [Universal Saga](../stories/Universal-Saga.md), [Saga Stand Alone](../stories/Saga-Stand-Alone.md)
+**Appears In:** [Universal Saga](../index.md), [Saga Stand Alone](../ideas/Saga-Stand-Alone.md)
 **Role:** Protagonist (both stories)
 **Species:** Alien (four-eyed)
 **Type:** The Chosen One
@@ -45,10 +47,10 @@ title: "Thoulien Multiour"
 
 ## Appearances
 
-### [Universal Saga](../stories/Universal-Saga.md)
+### [Universal Saga](../index.md)
 The Chosen One protagonist — 6-stage arc across the full cosmic narrative.
 
-### [Saga Stand Alone](../stories/Saga-Stand-Alone.md)
+### [Saga Stand Alone](../ideas/Saga-Stand-Alone.md)
 The compact, standalone film version. One war. One impossible choice. Alone against four.
 
 ---

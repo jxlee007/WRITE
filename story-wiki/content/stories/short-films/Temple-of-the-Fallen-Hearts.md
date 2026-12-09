@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Temple of the Fallen Hearts"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Temple of the Fallen Hearts (Concept Fragment)

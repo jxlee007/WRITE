@@ -24,7 +24,7 @@ export function CivilPortalCard({ variant }: CivilPortalCardProps) {
         CIVILNET — GOVERNANCE TERMINAL &amp; <CivilGlitchText text="ADMIRAL R" className="text-amber-400" /> ARCHIVE
       </h2>
 
-      <p className="font-serif text-sm text-foreground/85 leading-relaxed mb-4">
+      <p className="font-serif text-sm sm:text-base text-foreground/85 leading-relaxed mb-4">
         Launch the interactive companion system for <strong>Civil Ser-vant</strong> featuring the unified{' '}
         <span className="font-mono text-accent">{CIVIL_CHARACTERS.length}-operative</span> SVG card deck,
         Upstack/Downstack Decree simulator, 40-year Knowledge Base timeline, 4 branching endings, and Game Vision Document pillars.

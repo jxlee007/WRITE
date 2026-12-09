@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Villain Faction Within a Meritocracy"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Villain Faction Within a Meritocracy

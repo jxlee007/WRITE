@@ -1,11 +1,13 @@
 ---
 layout: default
 title: "The Four Friends"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # The Four Friends
 
-**Appears In:** [Universal Saga](../stories/Universal-Saga.md), [Saga Stand Alone](../stories/Saga-Stand-Alone.md)
+**Appears In:** [Universal Saga](../index.md), [Saga Stand Alone](../ideas/Saga-Stand-Alone.md)
 **Role:** Antagonists (situational) / Former Allies
 **Opposed by:** [Thoulien Multiour](Thoulien-Multiour.md)
 
@@ -13,7 +15,7 @@ title: "The Four Friends"
 
 ## Role
 
-The Four Friends are the central opposition in [Saga Stand Alone](../stories/Saga-Stand-Alone.md). Their significance is not that they are villains — it's that they were **friends first**.
+The Four Friends are the central opposition in [Saga Stand Alone](../ideas/Saga-Stand-Alone.md). Their significance is not that they are villains — it's that they were **friends first**.
 
 Thoulien must stand alone *against them*, not against strangers. The conflict is a betrayal of alliance, a fracture of trust, a war fought between people who once shared the same table.
 
@@ -36,4 +38,4 @@ Individual names, abilities, and motivations are not yet defined in source mater
 ## Sources
 
 - [Thoulien Multiour](Thoulien-Multiour.md)
-- [Saga Stand Alone](../stories/Saga-Stand-Alone.md)
+- [Saga Stand Alone](../ideas/Saga-Stand-Alone.md)

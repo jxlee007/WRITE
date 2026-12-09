@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "God and Demon Within"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # God and Demon Within

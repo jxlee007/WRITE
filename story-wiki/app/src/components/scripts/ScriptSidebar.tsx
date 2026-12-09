@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Search, Filter, X } from 'lucide-react';
+import { Search, Filter, X, PanelLeft } from 'lucide-react';
 import { scripts, genreLabels, statusLabels, statusColors, allGenres, allStatuses, type ScriptGenre, type ScriptStatus } from '@/data/scripts';
 
-export function ScriptSidebar() {
+function ScriptSidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { slug } = useParams();
   const [search, setSearch] = useState('');
   const [genreFilter, setGenreFilter] = useState<ScriptGenre | ''>('');
@@ -21,8 +21,8 @@ export function ScriptSidebar() {
   const hasFilters = !!genreFilter || !!statusFilter;
 
   return (
-    <aside className="w-64 shrink-0 border-r border-border bg-card/50 overflow-y-auto hidden lg:flex flex-col">
-      <div className="p-4 space-y-3">
+    <>
+      <div className="p-4 space-y-3 shrink-0 border-b border-border/50">
         <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
           Scripts & Proses
         </h2>
@@ -41,6 +41,7 @@ export function ScriptSidebar() {
 
         {/* Filter toggle */}
         <button
+          type="button"
           onClick={() => setShowFilters(!showFilters)}
           className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
         >
@@ -81,6 +82,7 @@ export function ScriptSidebar() {
             </div>
             {hasFilters && (
               <button
+                type="button"
                 onClick={() => { setGenreFilter(''); setStatusFilter(''); }}
                 className="flex items-center gap-1 text-[10px] font-mono text-primary hover:underline"
               >
@@ -92,7 +94,7 @@ export function ScriptSidebar() {
       </div>
 
       {/* Script list */}
-      <nav className="flex-1 px-4 pb-4 space-y-1">
+      <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3 space-y-1">
         {filtered.length === 0 && (
           <p className="text-xs text-muted-foreground font-mono py-2">No scripts found.</p>
         )}
@@ -100,6 +102,7 @@ export function ScriptSidebar() {
           <Link
             key={s.slug}
             to={`/scripts/${s.slug}`}
+            onClick={onNavigate}
             className={`block rounded px-3 py-2 transition-colors ${
               slug === s.slug
                 ? 'bg-primary/10 border border-primary/20'
@@ -118,6 +121,55 @@ export function ScriptSidebar() {
           </Link>
         ))}
       </nav>
+    </>
+  );
+}
+
+export function MobileScriptDrawer() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="lg:hidden px-5 pt-4">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+      >
+        <PanelLeft className="h-3.5 w-3.5" />
+        <span>Scripts Index ({scripts.length})</span>
+      </button>
+
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex bg-background/80 backdrop-blur-sm"
+          onClick={() => setOpen(false)}
+        >
+          <aside
+            className="w-72 max-w-[85vw] h-full min-h-0 border-r border-border bg-card overflow-hidden flex flex-col"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-end p-2 border-b border-border/50 shrink-0">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close scripts drawer"
+                className="p-1.5 rounded text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <ScriptSidebarContent onNavigate={() => setOpen(false)} />
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ScriptSidebar() {
+  return (
+    <aside className="w-64 xl:w-72 shrink-0 h-full min-h-0 border-r border-border bg-card/50 overflow-hidden hidden lg:flex flex-col">
+      <ScriptSidebarContent />
     </aside>
   );
 }

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Journey vs. Destination"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Journey vs. Destination

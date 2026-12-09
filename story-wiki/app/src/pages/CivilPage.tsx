@@ -169,7 +169,7 @@ export default function CivilPage() {
 
   return (
     <div className="flex-1 min-w-0 flex justify-center">
-      <div className="flex-1 max-w-6xl px-6 sm:px-10 py-8 min-w-0 relative">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10 min-w-0 relative">
         {/* Top Breadcrumbs & Quick Cross-links */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs font-mono text-muted-foreground">
           <div className="flex items-center gap-2">
@@ -477,10 +477,10 @@ export default function CivilPage() {
                       <CivilCharacterIcon iconName={char.iconName} className="h-10 w-10 sm:h-12 sm:w-12" />
                     </div>
 
-                    <div className="relative z-10 font-mono text-xs sm:text-sm font-bold text-wiki-heading group-hover:text-primary transition-colors">
+                    <div className="relative z-10 font-mono text-sm font-bold text-wiki-heading group-hover:text-primary transition-colors">
                       {char.name}
                     </div>
-                    <div className="relative z-10 font-mono text-[10px] text-muted-foreground mt-1 line-clamp-1">
+                    <div className="relative z-10 font-mono text-xs text-muted-foreground mt-1 line-clamp-1">
                       {char.role}
                     </div>
 
@@ -542,10 +542,10 @@ export default function CivilPage() {
                       {activeZone.surveillanceLevel}
                     </span>
                   </div>
-                  <p className="font-serif text-sm text-foreground/85 leading-relaxed mb-4">
+                  <p className="font-serif text-sm sm:text-[15px] text-foreground/90 leading-relaxed mb-4">
                     {activeZone.summary}
                   </p>
-                  <ul className="space-y-1.5 font-serif text-xs text-muted-foreground list-disc pl-4">
+                  <ul className="space-y-2 font-serif text-sm text-muted-foreground list-disc pl-4 leading-relaxed">
                     {activeZone.highlights.map(item => (
                       <li key={item}>{item}</li>
                     ))}
@@ -584,7 +584,7 @@ export default function CivilPage() {
                   ))}
                 </div>
 
-                <div className="rounded-lg border border-amber-400/30 bg-background/70 p-4 space-y-3 text-xs">
+                <div className="rounded-lg border border-amber-400/30 bg-background/70 p-4 space-y-3 text-sm">
                   <div className="flex items-center justify-between font-mono">
                     <span className="text-amber-300 font-bold">{activeDecree.code}</span>
                     <span className="inline-flex items-center gap-1 text-destructive">
@@ -796,7 +796,7 @@ export default function CivilPage() {
                         {item.category}
                       </span>
                     </div>
-                    <p className="font-serif text-xs text-foreground/85 leading-relaxed">
+                    <p className="font-serif text-sm text-foreground/90 leading-relaxed">
                       {item.definition}
                     </p>
                   </div>

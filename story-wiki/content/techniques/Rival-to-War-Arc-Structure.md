@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Rival-to-War Arc Structure"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Rival-to-War Arc Structure

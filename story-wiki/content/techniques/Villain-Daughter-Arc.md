@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Villain Daughter Arc"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Villain Daughter Arc

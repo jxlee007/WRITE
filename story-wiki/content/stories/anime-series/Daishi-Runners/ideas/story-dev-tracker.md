@@ -1,3 +1,10 @@
+---
+layout: default
+title: "Daishi Runners — Story Development Tracker"
+version: 1.0
+last-modified: 2026-12-09
+---
+
 # Daishi Runners — Story Development Tracker
 
 > Working document. Updated as decisions are made.

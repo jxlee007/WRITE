@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "CIVIL / Cyberpunk Haunting Spirits — Consolidated Context"
-version: 1.0
-last-modified: 2026-12-08
+version: 1.1
+last-modified: 2026-12-09
 ---
 
 # CIVIL / CYBERPUNK HAUNTING SPIRITS — CONSOLIDATED CONTEXT
@@ -11,7 +11,7 @@ last-modified: 2026-12-08
 
 ---
 
-# SECTION 1: STORY PROGRESSION & WORLD-BUILDING
+## SECTION 1: STORY PROGRESSION & WORLD-BUILDING
 
 ## Base Setting (CIVIL)
 - Near-future India governed by **CIVILNET**, an omnipresent AI mesh
@@ -57,7 +57,7 @@ last-modified: 2026-12-08
 
 ---
 
-# SECTION 2: CHARACTER DEVELOPMENTS
+## SECTION 2: CHARACTER DEVELOPMENTS
 
 ## VIPER (Deceased — Founder, appears via flashback/memory/legacy)
 - **Real name:** Redacted/unrevealed
@@ -158,7 +158,7 @@ last-modified: 2026-12-08
 
 ---
 
-# NOTES FOR CONTINUITY / DO NOT INVENT WITHOUT INSTRUCTION
+## NOTES FOR CONTINUITY / DO NOT INVENT WITHOUT INSTRUCTION
 - No "bad member" characters (e.g., soulless enforcers who maintain the Spirits' fear reputation) have been named or profiled yet. The *concept* that such members exist and serve a fear-maintenance function is confirmed; specific characters are NOT confirmed and should not be introduced unless explicitly requested.
 - Killer Bee is confirmed loyal — do not reintroduce mole/betrayal ambiguity unless instructed.
 - Venus's loyalty is confirmed as devotion born of rescue, not instability — do not reframe as unpredictable/dangerous-liability without instruction.

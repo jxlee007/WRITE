@@ -55,7 +55,7 @@ export function CharacterDossierModal({ open, onClose }: CharacterDossierModalPr
       onClick={onClose}
     >
       <div
-        className="relative flex flex-col w-full max-w-5xl max-h-[88vh] rounded-xl border border-primary/35 bg-card shadow-[0_0_50px_hsl(155,100%,50%,0.12)] overflow-hidden"
+        className="relative flex flex-col w-full max-w-6xl max-h-[88vh] rounded-xl border border-primary/35 bg-card shadow-[0_0_50px_hsl(155,100%,50%,0.12)] overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -127,7 +127,7 @@ export function CharacterDossierModal({ open, onClose }: CharacterDossierModalPr
         </div>
 
         {/* Character Grid */}
-        <div className="flex-1 overflow-y-auto p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex-1 overflow-y-auto p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredCharacters.map(char => (
             <div
               key={char.id}
@@ -165,7 +165,7 @@ export function CharacterDossierModal({ open, onClose }: CharacterDossierModalPr
                   <p className="font-mono text-[11px] text-accent/85 mb-2">{char.role}</p>
                 </button>
 
-                <p className="font-serif text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                <p className="font-serif text-sm text-muted-foreground line-clamp-3 leading-relaxed">
                   <RedactedText text={char.profile.bio} />
                 </p>
               </div>

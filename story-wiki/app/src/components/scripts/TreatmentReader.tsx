@@ -35,7 +35,7 @@ function SceneCard({ scene, index }: { scene: ProseScene; index: number }) {
 
   return (
     <div
-      className="treatment-scene group mb-6 border border-border/60 rounded-lg overflow-hidden bg-card/60 backdrop-blur-sm transition-all duration-300 hover:border-primary/20 hover:shadow-[0_0_20px_hsl(155,100%,50%,0.04)]"
+      className="treatment-scene scroll-mt-6 group mb-6 border border-border/60 rounded-lg overflow-hidden bg-card/60 backdrop-blur-sm transition-all duration-300 hover:border-primary/20 hover:shadow-[0_0_20px_hsl(155,100%,50%,0.04)]"
       id={`scene-${scene.sceneId}`}
     >
       {/* Scene header — always visible */}
@@ -92,7 +92,7 @@ function SceneCard({ scene, index }: { scene: ProseScene; index: number }) {
         <div className="px-6 py-5 treatment-prose">
           {scene.body.split(/\n\n+/).map((para, i) => (
             para.trim() && (
-              <p key={i} className="font-serif text-foreground/90 leading-[1.85] mb-5 last:mb-0 text-[0.96rem]">
+              <p key={i} className="font-serif text-foreground/90 mb-5 last:mb-0">
                 {para.trim()}
               </p>
             )
@@ -231,7 +231,7 @@ export function TreatmentReader({ proseSlug }: TreatmentReaderProps) {
   };
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-4xl mx-auto">
       {/* Toolbar */}
       <div className="flex items-center justify-between mb-6 px-1 no-print">
         <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">

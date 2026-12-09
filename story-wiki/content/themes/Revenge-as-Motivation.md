@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Revenge as Motivation"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Revenge as Motivation

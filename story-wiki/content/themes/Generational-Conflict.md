@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Generational Conflict"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Generational Conflict

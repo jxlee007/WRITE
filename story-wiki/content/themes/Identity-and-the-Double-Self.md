@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Identity and the Double Self"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Identity and the Double Self

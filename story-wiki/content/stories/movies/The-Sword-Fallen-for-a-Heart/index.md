@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "The Sword Fallen for a Heart"
-version: 1.0
-last-modified: 2026-08-07
+version: 1.1
+last-modified: 2026-12-09
 ---
 
 # The Sword Fallen for a Heart
@@ -64,5 +64,6 @@ Every major character acts rationally based on incomplete information. There are
 ## 📂 Framework & Prose
 
 - [Storytelling Framework Audit](ideas/storytelling-framework-audit.md) — Detailed testing against *Developmental Architect*, *Prose Stylist*, and *Merciless Editor* prompts.
+- [Canon Decision Sheet](ideas/sword-fallen-canon-decisions.md) — Structured 3-option canon proposals for Open Questions `#1`–`#10`.
 - [Prose Outline](prose/_outline.md) — Scene/chapter queue, act timings, and MRU classifications.
 - [Prose Change Log](prose/_changes.md) — Version tracking for infra/prose drift detection.

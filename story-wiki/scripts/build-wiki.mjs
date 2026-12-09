@@ -88,10 +88,10 @@ function processFile(filePath) {
   }
 
   const category = getCategory(filePath);
-  const raw = fs.readFileSync(filePath, 'utf-8');
+  const raw = fs.readFileSync(filePath, 'utf-8').replace(/^\uFEFF/, '');
   
   // Strip Jekyll-style front matter
-  const content = raw.replace(/^---[\s\S]*?---\n?/, '').trim();
+  const content = raw.replace(/^---[\s\S]*?---\r?\n?/, '').trim();
 
   // Extract links for graph/backlink features
   const links = new Set();

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Elemental Powers Cosmology"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Elemental Powers Cosmology

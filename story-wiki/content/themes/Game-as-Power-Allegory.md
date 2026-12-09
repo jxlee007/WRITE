@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Game as Power Allegory"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Game as Power Allegory

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Power Hierarchies and Combat"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Power Hierarchies and Combat

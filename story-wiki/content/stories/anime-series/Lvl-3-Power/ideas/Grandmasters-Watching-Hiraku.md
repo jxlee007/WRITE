@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Grandmasters Watching Hiraku"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Grandmasters Watching Hiraku (Concept Fragment)

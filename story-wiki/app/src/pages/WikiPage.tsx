@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { pagesBySlug, categoryLabels, categoryIcons } from '@/data/wiki-generated';
 import { WikiRenderer } from '@/components/wiki/WikiRenderer';
-import { TableOfContents } from '@/components/wiki/TableOfContents';
+import { TableOfContents, MobileTableOfContents } from '@/components/wiki/TableOfContents';
 import { SpyDossierPortalCard } from '@/components/dossier/SpyDossierPortalCard';
 import { CivilPortalCard } from '@/components/civil/CivilPortalCard';
 import { ArrowLeft } from 'lucide-react';
@@ -32,67 +32,71 @@ export default function WikiPage() {
     .filter(Boolean);
 
   return (
-    <div className="flex flex-1 min-h-0">
-      <article className="flex-1 min-w-0 px-6 py-6 max-w-3xl">
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 mb-4 text-xs font-mono text-muted-foreground">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <span>/</span>
-          {page.storySlug && page.storyTitle && page.storySlug !== page.slug && (
-            <>
-              <Link to={`/wiki/${page.storySlug}`} className="hover:text-primary transition-colors">
-                {page.storyTitle}
-              </Link>
-              <span>/</span>
-            </>
-          )}
-          <span className="capitalize">{categoryLabels[page.category]}</span>
-          <span>/</span>
-          <span className="text-foreground">{page.title}</span>
-        </div>
-
-        {/* Title */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-lg">{categoryIcons[page.category]}</span>
-            <span className="text-xs font-mono uppercase tracking-widest text-primary/70 bg-primary/5 px-2 py-0.5 rounded">
-              {page.category}
-            </span>
-          </div>
-          <h1 className="font-mono text-3xl font-bold text-wiki-heading leading-tight">
-            {page.title}
-          </h1>
-        </div>
-
-        {page.slug === '007-spy' && <SpyDossierPortalCard variant="wiki" />}
-        {page.slug === 'civil-ser-vant' && <CivilPortalCard variant="wiki" />}
-
-        {/* Content */}
-        <WikiRenderer content={page.content} />
-
-        {/* Linked pages */}
-        {linkedPages.length > 0 && (
-          <div className="mt-10 pt-6 border-t border-border">
-            <h3 className="font-mono text-sm uppercase tracking-widest text-muted-foreground mb-3">
-              See Also
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {linkedPages.map(lp => lp && (
-                <Link
-                  key={lp.slug}
-                  to={`/wiki/${lp.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1.5 text-sm font-mono text-foreground transition-all hover:border-primary/40 hover:text-primary hover:shadow-[0_0_8px_hsl(155,100%,50%,0.1)]"
-                >
-                  <span>{categoryIcons[lp.category]}</span>
-                  {lp.title}
+    <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-6 lg:py-10">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12">
+        <article className="flex-1 min-w-0 w-full max-w-[76ch] mx-auto lg:mx-0">
+          {/* Breadcrumb */}
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-xs sm:text-sm font-mono text-muted-foreground">
+            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+            <span>/</span>
+            {page.storySlug && page.storyTitle && page.storySlug !== page.slug && (
+              <>
+                <Link to={`/wiki/${page.storySlug}`} className="hover:text-primary transition-colors">
+                  {page.storyTitle}
                 </Link>
-              ))}
-            </div>
+                <span>/</span>
+              </>
+            )}
+            <span className="capitalize">{categoryLabels[page.category]}</span>
+            <span>/</span>
+            <span className="text-foreground">{page.title}</span>
           </div>
-        )}
-      </article>
 
-      <TableOfContents content={page.content} />
+          {/* Title */}
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-lg">{categoryIcons[page.category]}</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-primary/75 bg-primary/5 px-2.5 py-0.5 rounded">
+                {page.category}
+              </span>
+            </div>
+            <h1 className="font-mono text-3xl sm:text-4xl font-bold text-wiki-heading leading-tight">
+              {page.title}
+            </h1>
+          </div>
+
+          {page.slug === '007-spy' && <SpyDossierPortalCard variant="wiki" />}
+          {page.slug === 'civil-ser-vant' && <CivilPortalCard variant="wiki" />}
+
+          <MobileTableOfContents content={page.content} />
+
+          {/* Content */}
+          <WikiRenderer content={page.content} />
+
+          {/* Linked pages */}
+          {linkedPages.length > 0 && (
+            <div className="mt-12 pt-6 border-t border-border">
+              <h3 className="font-mono text-sm uppercase tracking-widest text-muted-foreground mb-3">
+                See Also
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {linkedPages.map(lp => lp && (
+                  <Link
+                    key={lp.slug}
+                    to={`/wiki/${lp.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1.5 text-sm font-mono text-foreground transition-all hover:border-primary/40 hover:text-primary hover:shadow-[0_0_8px_hsl(155,100%,50%,0.1)]"
+                  >
+                    <span>{categoryIcons[lp.category]}</span>
+                    {lp.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+
+        <TableOfContents content={page.content} />
+      </div>
     </div>
   );
 }

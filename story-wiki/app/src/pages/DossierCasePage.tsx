@@ -75,7 +75,7 @@ export default function DossierCasePage() {
 
   return (
     <div className="flex-1 min-w-0 flex justify-center">
-      <div className="flex-1 max-w-5xl px-6 sm:px-10 py-8 min-w-0">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10 min-w-0">
         {/* Top Navigation & Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
@@ -172,7 +172,7 @@ export default function DossierCasePage() {
             <h2 className="font-mono text-sm uppercase tracking-wider text-wiki-heading mb-3 pb-2 border-b border-border/60">
               Mission Summary
             </h2>
-            <ul className="space-y-3 font-serif text-sm text-foreground/85 leading-relaxed">
+            <ul className="space-y-3 font-serif text-sm sm:text-[15px] text-foreground/90 leading-relaxed">
               {caseData.content.missionSummary.map((line, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="font-mono text-xs text-primary mt-0.5">0{i + 1}</span>
@@ -294,7 +294,7 @@ export default function DossierCasePage() {
                   <span className="text-primary font-bold">{kf.timestamp}</span>
                   <span className="text-[10px] text-muted-foreground">BEAT 0{idx + 1}</span>
                 </div>
-                <p className="font-serif text-xs text-foreground/85 leading-relaxed">
+                <p className="font-serif text-sm text-foreground/85 leading-relaxed">
                   {kf.description}
                 </p>
               </div>
@@ -363,7 +363,7 @@ export default function DossierCasePage() {
               />
             </p>
 
-            <ul className="space-y-1.5 font-serif text-xs text-muted-foreground list-disc pl-4">
+            <ul className="space-y-2 font-serif text-sm text-muted-foreground list-disc pl-4 leading-relaxed">
               {caseData.content.outcome.details.map((d, i) => (
                 <li key={i}>
                   <RedactedText text={d} forceReveal={declassifyAll} />

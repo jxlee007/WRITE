@@ -15,7 +15,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "predeploy": "node ../scripts/build-wiki.mjs && npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "prose:lint": "node ../scripts/lint-prose.mjs",
+    "books:compile": "node ../scripts/compile-books.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

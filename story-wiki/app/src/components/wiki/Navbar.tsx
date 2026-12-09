@@ -12,7 +12,7 @@ export function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 h-14 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="flex h-full items-center justify-between px-4">
+      <div className="flex h-full w-full max-w-7xl mx-auto items-center justify-between px-4 sm:px-6 lg:px-10">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2 group">
             <Terminal className="h-5 w-5 text-primary transition-all group-hover:drop-shadow-[0_0_6px_hsl(155,100%,50%)]" />

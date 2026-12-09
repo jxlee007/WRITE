@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Fire and Ice Duality"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Fire and Ice Duality

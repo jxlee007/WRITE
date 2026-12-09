@@ -88,7 +88,7 @@ export default function DossierPage() {
 
   return (
     <div className="flex-1 min-w-0 flex justify-center">
-      <div className="flex-1 max-w-5xl px-6 sm:px-10 py-8 min-w-0">
+      <div className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10 min-w-0">
         {/* Breadcrumb Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs font-mono text-muted-foreground">
           <div className="flex items-center gap-2">
@@ -365,7 +365,7 @@ export default function DossierPage() {
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {filteredCases.map(c => (
               <Link
                 key={c.id}
@@ -394,11 +394,11 @@ export default function DossierPage() {
                     <span>{c.arcKey}</span>
                   </div>
 
-                  <h2 className="font-mono text-sm font-bold text-wiki-heading group-hover:text-primary transition-colors mb-2 leading-snug">
+                  <h2 className="font-mono text-base font-bold text-wiki-heading group-hover:text-primary transition-colors mb-2 leading-snug">
                     <DecryptedText text={c.title} animateOn="hover" speed={25} />
                   </h2>
 
-                  <p className="font-serif text-xs text-foreground/75 line-clamp-3 leading-relaxed mb-3">
+                  <p className="font-serif text-sm text-foreground/80 line-clamp-3 leading-relaxed mb-3">
                     {c.summary}
                   </p>
                 </div>

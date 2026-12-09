@@ -23,7 +23,7 @@ export function WikiRenderer({ content }: { content: string }) {
   const processed = processWikiLinks(content);
 
   return (
-    <div className="wiki-content">
+    <div className="wiki-content min-w-0">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
@@ -158,6 +158,36 @@ export function WikiRenderer({ content }: { content: string }) {
           td: ({ children }) => (
             <td className="border border-border px-3 py-2">{children}</td>
           ),
+          pre: ({ children }) => {
+            const raw = extractText(children);
+            const isAsciiDiagram = /[┌┐└┘│─╔╗╚╝║═├┤┬┴┼]|\+[-=]+\+/.test(raw);
+            return (
+              <pre
+                className={
+                  isAsciiDiagram
+                    ? 'my-4 w-full max-w-full overflow-x-auto rounded-lg border border-border bg-card/90 p-4 font-mono text-xs sm:text-sm leading-snug text-foreground/95 whitespace-pre'
+                    : 'my-4 w-full max-w-full overflow-x-auto rounded-lg border border-border bg-card/90 p-4 font-mono text-sm leading-relaxed text-foreground/95 whitespace-pre-wrap break-words'
+                }
+              >
+                {children}
+              </pre>
+            );
+          },
+          code: ({ className, children }) => {
+            const isFenced = Boolean(className?.includes('language-')) || String(children).includes('\n');
+            if (isFenced) {
+              return (
+                <code className="block font-mono text-inherit bg-transparent p-0">
+                  {children}
+                </code>
+              );
+            }
+            return (
+              <code className="px-1.5 py-0.5 rounded bg-muted text-primary font-mono text-[0.88em] break-words">
+                {children}
+              </code>
+            );
+          },
         }}
       >
         {processed}

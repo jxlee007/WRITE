@@ -1,7 +1,9 @@
 ---
-version: 3.7
-last-modified: 2026-07-13
+version: 3.8
+last-modified: 2026-12-09
 ---
+# Prequel — World Mechanics: Realm of Shads
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PREQUEL — WORLD MECHANICS: REALM OF SHADS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

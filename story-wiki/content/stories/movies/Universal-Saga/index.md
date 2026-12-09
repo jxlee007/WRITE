@@ -1,12 +1,14 @@
 ---
 layout: default
 title: "Universal Saga"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Universal Saga
 
 **Status:** In Work
-**Format:** Anime, Novel + [Saga: Stand Alone](Universal-Saga/Saga-Stand-Alone.md) *(standalone film arc)*
+**Format:** Anime, Novel + [Saga: Stand Alone](ideas/Saga-Stand-Alone.md) *(standalone film arc)*
 **Genre:** Sci-Fi / Space Opera / Fantasy
 **Working Premise:** A four-eyed alien warrior — The Chosen One — awakens with no memory and must journey through six stages of life to fulfil a cosmic destiny, losing love and sanity along the way.
 **Date Written:** April 21, 2023
@@ -36,17 +38,17 @@ An epic, linear sci-fi saga following Thoulien Multiour — an alien protagonist
 ## Characters
 
 
-- [Thoulien Multiour](../../characters/Thoulien-Multiour.md) — protagonist; four-eyed alien warrior, The Chosen One
-  - Also appears in: [Saga Stand Alone](Universal-Saga/Saga-Stand-Alone.md) (standalone film/anime)
+- [Thoulien Multiour](characters/Thoulien-Multiour.md) — protagonist; four-eyed alien warrior, The Chosen One
+  - Also appears in: [Saga Stand Alone](ideas/Saga-Stand-Alone.md) (standalone film/anime)
 
 ---
 
 ## Themes
 
 
-- [Love and Loss](../../themes/Love-and-Loss.md) — the cost of a destined path
-- [Memory and Identity](../../themes/Memory-and-Identity.md) — awakening with no memory as narrative engine
-- [The Chosen One's Burden](../../themes/The-Chosen-One's-Burden.md) — cosmic destiny vs. personal desire
+- [Love and Loss](../../../themes/Love-and-Loss.md) — the cost of a destined path
+- [Memory and Identity](../../../themes/Memory-and-Identity.md) — awakening with no memory as narrative engine
+- [The Chosen One's Burden](../../../themes/The-Chosen-One's-Burden.md) — cosmic destiny vs. personal desire
 
 ---
 
@@ -77,7 +79,7 @@ The story is structured as a **6-stage linear arc**:
 ## Status & Notes
 
 
-Thoulien's character design is detailed (see [Thoulien Multiour](../../characters/Thoulien-Multiour.md)). The 6-stage arc provides clear dramatic scaffolding. Connected to [Saga Stand Alone](Universal-Saga/Saga-Stand-Alone.md) — a compact standalone version of the same character's story set apart from the main saga.
+Thoulien's character design is detailed (see [Thoulien Multiour](characters/Thoulien-Multiour.md)). The 6-stage arc provides clear dramatic scaffolding. Connected to [Saga Stand Alone](ideas/Saga-Stand-Alone.md) — a compact standalone version of the same character's story set apart from the main saga.
 
 **Open Questions:**
 - What is the nature of Thoulien's cosmic destiny?

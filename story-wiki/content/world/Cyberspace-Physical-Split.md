@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Cyberspace Physical Split"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Cyberspace Physical Split

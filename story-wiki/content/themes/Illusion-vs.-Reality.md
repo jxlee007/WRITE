@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Illusion vs. Reality"
+version: 1.0
+last-modified: 2026-12-09
 ---
 
 # Illusion vs. Reality

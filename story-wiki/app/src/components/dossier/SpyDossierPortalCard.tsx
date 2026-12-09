@@ -28,7 +28,7 @@ export function SpyDossierPortalCard({ variant }: SpyDossierPortalCardProps) {
         />
       </h2>
 
-      <p className="font-serif text-sm text-foreground/80 leading-relaxed mb-4">
+      <p className="font-serif text-sm sm:text-base text-foreground/85 leading-relaxed mb-4">
         Explore non-linear intelligence records linked to{' '}
         <RedactedText text="[[Subject Alpha (Code 007)]]" /> across 31 mission dossiers
         (<code className="font-mono text-xs text-primary">01a–06h</code>), 12 operative profiles,
