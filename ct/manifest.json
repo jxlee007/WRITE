@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-12-10T23:45:00Z",
+  "updatedAt": "2026-12-11T10:12:58.915Z",
   "defaultSceneId": "civil-pilot-animatic",
   "entries": [
     {
@@ -11,13 +11,26 @@
       "storySlug": "civil-ser-vant",
       "shotId": "SH-01",
       "camera": {
-        "position": [-13.2, 1.05, 5.2],
-        "target": [-10.8, 1.35, 1.2],
+        "position": [
+          -13.2,
+          1.05,
+          5.2
+        ],
+        "target": [
+          -10.8,
+          1.35,
+          1.2
+        ],
         "fov": 38
       },
       "durationSec": 18.5,
       "resolution": "1920x1080",
-      "tags": ["semantic-color", "multi-shot", "hyperframes-seekable", "civil-pilot"],
+      "tags": [
+        "semantic-color",
+        "multi-shot",
+        "hyperframes-seekable",
+        "civil-pilot"
+      ],
       "notes": "18.5s, 7-cut deterministic Three.js blocking animatic adapted from SB-PILOT.md (Transit Hub Encounter) with semantic color-coded silhouettes for Awakened, AAA Triplet Drones, Craze, hero props, and synchronized commuters.",
       "updatedAt": "2026-12-10T23:45:00Z"
     },
@@ -29,13 +42,25 @@
       "storySlug": null,
       "shotId": "SH-01",
       "camera": {
-        "position": [6.4, 3.6, 8.2],
-        "target": [0, 1.35, 0],
+        "position": [
+          6.4,
+          3.6,
+          8.2
+        ],
+        "target": [
+          0,
+          1.35,
+          0
+        ],
         "fov": 42
       },
       "durationSec": 6,
       "resolution": "1920x1080",
-      "tags": ["grey-box", "calibration", "dolly-track"],
+      "tags": [
+        "grey-box",
+        "calibration",
+        "dolly-track"
+      ],
       "notes": "Original calibrated 12m modular stage rig preserved as a reference camera/scale testbed.",
       "updatedAt": "2026-12-10T19:20:00Z"
     },
@@ -47,7 +72,11 @@
       "storySlug": null,
       "shotId": "SH-01",
       "resolution": "1600x900",
-      "tags": ["blueprint", "blocking", "camera-track"],
+      "tags": [
+        "blueprint",
+        "blocking",
+        "camera-track"
+      ],
       "notes": "Top-down architectural blocking diagram mapping hero pivot origin, monolith clearances, and the 110-degree curved dolly track.",
       "updatedAt": "2026-12-10T19:20:00Z"
     },
@@ -59,9 +88,64 @@
       "storySlug": "civil-ser-vant",
       "shotId": "SH-02",
       "resolution": "1600x900",
-      "tags": ["lighting", "key-ratio", "reference"],
+      "tags": [
+        "lighting",
+        "key-ratio",
+        "reference"
+      ],
       "notes": "Warm-key / cool-rim lighting plot calibrated for dark architectural interiors and cyberpunk pilot framing.",
       "updatedAt": "2026-12-10T19:20:00Z"
+    },
+    {
+      "id": "civil-pilot-animatic-contact-sheet",
+      "title": "Civil Ser-vant Pilot — Transit Hub Encounter (7 Cuts) — Keyframe Contact Sheet",
+      "type": "reference",
+      "path": "renders/civil-pilot-animatic_contact_sheet.png",
+      "storySlug": "civil-ser-vant",
+      "shotId": "ALL",
+      "resolution": "1920x2692",
+      "tags": [
+        "contact-sheet",
+        "frame-verification",
+        "semantic"
+      ],
+      "notes": "Automated 21-frame Start/Mid/End visual verification contact sheet captured via Playwright CLI for Director framing critique.",
+      "updatedAt": "2026-12-11T10:12:58.915Z"
+    },
+    {
+      "id": "civil-awakened-turnaround",
+      "title": "The Awakened — Orthographic Character Turnaround",
+      "type": "reference",
+      "path": "assets/civil_awakened_turnaround.png",
+      "storySlug": "civil-ser-vant",
+      "shotId": "SH-01",
+      "resolution": "1344x756",
+      "tags": [
+        "turnaround",
+        "character-sheet",
+        "the-awakened",
+        "civil-pilot"
+      ],
+      "notes": "Orthographic front/side/back character turnaround sheet for The Awakened (18yo South Asian male, weathered dark charcoal/teal hooded tech-coat with subtle #00E5FF cyan collar/cuff accents, tactical utility pants, boots) on dark studio grid.",
+      "updatedAt": "2026-12-11T10:10:30Z"
+    },
+    {
+      "id": "civil-craze-turnaround",
+      "title": "Craze (Badge 007) — Orthographic Character Turnaround",
+      "type": "reference",
+      "path": "assets/civil_craze_turnaround.png",
+      "storySlug": "civil-ser-vant",
+      "shotId": "SH-05",
+      "resolution": "1344x756",
+      "tags": [
+        "turnaround",
+        "character-sheet",
+        "craze",
+        "badge-007",
+        "civil-pilot"
+      ],
+      "notes": "Orthographic front/side/back character turnaround sheet for Craze (mid-40s weathered ex-spy contractor, unkempt dark hair, worn ochre-brown tactical trench coat with brushed-gold Badge 007 on right sleeve) on dark studio grid.",
+      "updatedAt": "2026-12-11T10:10:30Z"
     }
   ]
 }
