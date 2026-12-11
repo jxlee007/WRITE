@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-10T19:20:00Z",
+  "defaultSceneId": "scene-01-greybox",
+  "entries": [
+    {
+      "id": "scene-01-greybox",
+      "title": "Starter Grey-Box Stage Rig",
+      "type": "scene",
+      "path": "scenes/scene_01_greybox.js",
+      "storySlug": null,
+      "shotId": "SH-01",
+      "camera": {
+        "position": [6.4, 3.6, 8.2],
+        "target": [0, 1.35, 0],
+        "fov": 42
+      },
+      "durationSec": 6,
+      "resolution": "1920x1080",
+      "tags": ["grey-box", "starter", "dolly-track"],
+      "notes": "Calibrated 12m modular stage with composite hero blocking maquette, four framing monoliths, and an animated curved cinema dolly rail.",
+      "updatedAt": "2026-12-10T19:20:00Z"
+    },
+    {
+      "id": "ref-stage-blocking",
+      "title": "Stage Blocking & Dolly Track Blueprint",
+      "type": "reference",
+      "path": "assets/ref_stage_blocking.svg",
+      "storySlug": null,
+      "shotId": "SH-01",
+      "resolution": "1600x900",
+      "tags": ["blueprint", "blocking", "camera-track"],
+      "notes": "Top-down architectural blocking diagram mapping hero pivot origin, monolith clearances, and the 110-degree curved dolly track.",
+      "updatedAt": "2026-12-10T19:20:00Z"
+    },
+    {
+      "id": "ref-lighting-rig",
+      "title": "Three-Point Key & Rim Lighting Schematic",
+      "type": "reference",
+      "path": "assets/ref_lighting_rig.svg",
+      "storySlug": "civil-ser-vant",
+      "shotId": "SH-02",
+      "resolution": "1600x900",
+      "tags": ["lighting", "key-ratio", "reference"],
+      "notes": "Warm-key / cool-rim lighting plot calibrated for dark architectural interiors and cyberpunk pilot framing.",
+      "updatedAt": "2026-12-10T19:20:00Z"
+    }
+  ]
+}

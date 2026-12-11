@@ -113,3 +113,30 @@ Apply these checks to all prose and wiki pages before commit.
 6. **Check build.** Run the build commands. A broken link or bad frontmatter usually fails here.
 7. **Check meaning.** Confirm the change matches the character, world, or scene intent. Flag canon changes for a MAJOR bump.
 8. **Record the verdict.** Approve, request changes, or mark the scene `📋 Review`.
+
+---
+
+## Dual-Agent Visual Pipeline (`ct/` -> Storypedia)
+
+This section governs visual pre-vis, Three.js grey-box scenes, reference sheets, and video renders inside the isolated `ct/` workspace. It operates alongside (and does not override) the wiki and prose-versioning rules above.
+
+### Environment Self-Detection
+
+- **Google AI Studio (Director — Orchestrator & Architect):**
+  - Audits `ct/`, `ct/manifest.json`, and `TASK.md` to track visual milestones.
+  - Translates ideas into structured shot lists (`ct/shot_list.json`), modular single-file sub-tasks in `TASK.md`, and *HappyWan* visual/audio prompts in `ct/specs/prompts.md`.
+  - Never writes monolithic scene scripts; specifies exact target paths, camera coordinates, and acceptance criteria.
+- **Google Antigravity (Builder — Swarm Execution Worker):**
+  - Primary workspace is `ct/` (Three.js, HyperFrames, Higgsfield MCP, FFmpeg).
+  - Syncs first (`git pull --rebase origin main`), executes unchecked `[ ]` tasks in `TASK.md` with strict single-file isolation, and never modifies Storypedia UI files unless explicitly listed in `TASK.md`.
+  - Updates `ct/manifest.json` after every new or updated scene (`ct/scenes/`), reference image (`ct/assets/`), or video render (`ct/renders/`) so Storypedia renders the output automatically.
+  - Marks completed items `[x]` in `TASK.md` and commits with `swarm(ct): <brief summary>`.
+
+### `ct/` Workspace Contract
+
+- `TASK.md` (repo root): Single source of truth for current pipeline stage (1–5), Builder task checklist, and Director review notes.
+- `ct/manifest.json`: Live index consumed by Storypedia Studio (`/studio`) and story wiki embeds (`/wiki/:slug` via optional `storySlug`).
+- `ct/shot_list.json`: Shot-by-shot camera coordinates, FOV, durations, and blocking notes.
+- `ct/specs/prompts.md`: *HappyWan* visual and audio prompt specifications keyed by `promptId`.
+- `ct/scenes/*.js`: Self-contained Three.js scene modules exporting `buildScene(THREE, context)`.
+- `ct/assets/` & `ct/renders/`: Reference sheets and rendered video clips registered in `ct/manifest.json`.

@@ -1,0 +1,51 @@
+{
+  "project": "Storypedia Visual Pre-Vis",
+  "updatedAt": "2026-12-10T19:20:00Z",
+  "shots": [
+    {
+      "id": "SH-01",
+      "title": "Establishing Stage Orbit",
+      "storySlug": null,
+      "sceneId": "scene-01-greybox",
+      "cameraStart": [6.4, 3.6, 8.2],
+      "cameraEnd": [-5.2, 3.1, 7.6],
+      "target": [0, 1.35, 0],
+      "fov": 42,
+      "durationSec": 6,
+      "movement": "Curved Dolly Arc (Left-to-Right Sweep)",
+      "blockingNotes": "Hold the central maquette on the vertical rule-of-thirds axis while foreground monoliths create subtle parallax across the dolly sweep.",
+      "status": "grey-box-ready",
+      "promptId": "HW-01"
+    },
+    {
+      "id": "SH-02",
+      "title": "Low-Angle Hero Silhouette Reveal",
+      "storySlug": "civil-ser-vant",
+      "sceneId": "scene-01-greybox",
+      "cameraStart": [2.2, 1.15, 4.4],
+      "cameraEnd": [1.4, 1.45, 3.4],
+      "target": [0, 1.65, 0],
+      "fov": 35,
+      "durationSec": 4,
+      "movement": "Slow Push-In (35mm Prime)",
+      "blockingNotes": "Frame slightly below chest height to emphasize vertical monolith symmetry and separate the visor edge with cool cyan rim light.",
+      "status": "spec-ready",
+      "promptId": "HW-02"
+    },
+    {
+      "id": "SH-03",
+      "title": "Overhead Blocking Plan View",
+      "storySlug": null,
+      "sceneId": "scene-01-greybox",
+      "cameraStart": [0, 11.5, 2.4],
+      "cameraEnd": [0, 9.8, 1.2],
+      "target": [0, 0, 0],
+      "fov": 48,
+      "durationSec": 4,
+      "movement": "Vertical Boom Crane Descent",
+      "blockingNotes": "Verify symmetry of the four corner monoliths, track arc radius, and cast shadow direction across the stage deck.",
+      "status": "planned",
+      "promptId": "HW-03"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#0A0C10"/>
+  <g stroke="#1B2028" stroke-width="1">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600"/>
+    <path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
+  </g>
+
+  <!-- Warm Key Light Cone -->
+  <path d="M 1180 210 L 800 450 L 1080 560 Z" fill="#F59E0B" fill-opacity="0.1"/>
+  <line x1="1180" y1="210" x2="800" y2="450" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="1180" cy="210" r="24" fill="#1F160A" stroke="#F59E0B" stroke-width="2.5"/>
+
+  <!-- Cool Rim Light Cone -->
+  <path d="M 520 220 L 800 450 L 660 200 Z" fill="#00E5FF" fill-opacity="0.12"/>
+  <line x1="520" y1="220" x2="800" y2="450" stroke="#00E5FF" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="520" cy="220" r="20" fill="#071B22" stroke="#00E5FF" stroke-width="2.5"/>
+
+  <!-- Soft Fill Light -->
+  <line x1="420" y1="590" x2="800" y2="450" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="420" cy="590" r="18" fill="#131922" stroke="#94A3B8" stroke-width="2"/>
+
+  <!-- Subject Center -->
+  <circle cx="800" cy="450" r="76" fill="#131820" stroke="#475569" stroke-width="2"/>
+  <circle cx="800" cy="450" r="24" fill="#E2E8F0"/>
+  <path d="M 782 430 A 28 28 0 0 1 820 432" stroke="#00E5FF" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Camera Position -->
+  <rect x="772" y="688" width="56" height="36" rx="4" fill="#111827" stroke="#00FF99" stroke-width="2"/>
+  <line x1="800" y1="688" x2="800" y2="526" stroke="#00FF99" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <g font-family="monospace" fill="#CBD5E1">
+    <text x="72" y="84" font-size="28" font-weight="700" fill="#F8FAFC">THREE-POINT LIGHTING RIG — SH-02</text>
+    <text x="72" y="118" font-size="15" fill="#94A3B8">KEY-TO-FILL 4:1 · WARM TUNGSTEN KEY (3600K) · COOL CYAN RIM (7200K)</text>
+    <text x="1218" y="216" font-size="14" fill="#F59E0B">KEY LIGHT [7, 10, 6] · 2.4 INT</text>
+    <text x="275" y="226" font-size="14" fill="#00E5FF">RIM LIGHT [-6, 6, -7] · 1.2 INT</text>
+    <text x="215" y="636" font-size="14" fill="#94A3B8">HEMISPHERE FILL · SKY #7DA6C8</text>
+    <text x="716" y="758" font-size="14" fill="#00FF99">CAMERA 35MM · SH-02</text>
+  </g>
+</svg>

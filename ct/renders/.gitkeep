@@ -1,0 +1,2 @@
+# Video renders output directory for HyperFrames and FFmpeg passes.
+# Register generated .mp4/.webm clips in ct/manifest.json for automatic Storypedia playback.

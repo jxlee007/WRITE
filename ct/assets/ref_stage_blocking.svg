@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#0A0C10"/>
+  <!-- Architectural Grid -->
+  <g stroke="#1C222B" stroke-width="1">
+    <path d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600M0 500H1600M0 600H1600M0 700H1600M0 800H1600"/>
+    <path d="M100 0V900M200 0V900M300 0V900M400 0V900M500 0V900M600 0V900M700 0V900M800 0V900M900 0V900M1000 0V900M1100 0V900M1200 0V900M1300 0V900M1400 0V900M1500 0V900"/>
+  </g>
+  <!-- Outer Stage Perimeter -->
+  <circle cx="800" cy="430" r="340" stroke="#2D3748" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="800" cy="430" r="140" fill="#12161E" stroke="#4A5568" stroke-width="2"/>
+  <circle cx="800" cy="430" r="105" stroke="#00FF99" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <!-- Hero Pivot Origin -->
+  <line x1="760" y1="430" x2="840" y2="430" stroke="#00E5FF" stroke-width="1.5"/>
+  <line x1="800" y1="390" x2="800" y2="470" stroke="#00E5FF" stroke-width="1.5"/>
+  <circle cx="800" cy="430" r="18" fill="#1F2937" stroke="#00E5FF" stroke-width="2"/>
+
+  <!-- 4 Framing Monoliths -->
+  <g fill="#1B212C" stroke="#718096" stroke-width="2">
+    <rect x="525" y="210" width="76" height="44" transform="rotate(20 563 232)"/>
+    <rect x="999" y="210" width="76" height="44" transform="rotate(-20 1037 232)"/>
+    <rect x="460" y="510" width="76" height="44" transform="rotate(30 498 532)"/>
+    <rect x="1064" y="510" width="76" height="44" transform="rotate(-30 1102 532)"/>
+  </g>
+
+  <!-- Curved Dolly Track -->
+  <path d="M 520 650 Q 800 790 1080 650" stroke="#00FF99" stroke-width="4" fill="none"/>
+  <path d="M 552 626 Q 800 748 1048 626" stroke="#4A5568" stroke-width="2" fill="none"/>
+
+  <!-- Camera Frustum Sightlines -->
+  <path d="M 980 690 L 720 410 M 980 690 L 895 365" stroke="#00FF99" stroke-width="1.5" stroke-dasharray="6 6" stroke-opacity="0.65"/>
+  <rect x="958" y="672" width="44" height="30" rx="4" fill="#0F172A" stroke="#00FF99" stroke-width="2" transform="rotate(-35 980 687)"/>
+
+  <!-- Technical Annotations -->
+  <g font-family="monospace" fill="#CBD5E1">
+    <text x="72" y="84" font-size="28" font-weight="700" fill="#F8FAFC">STAGE BLOCKING BLUEPRINT — SCENE 01</text>
+    <text x="72" y="118" font-size="15" fill="#94A3B8">SCALE 1:1 METERS · ORIGIN [0, 0, 0] · 12M CALIBRATED STAGE DECK</text>
+
+    <text x="828" y="426" font-size="14" fill="#00E5FF">HERO PIVOT [0, 0.24, 0]</text>
+    <text x="455" y="192" font-size="13" fill="#94A3B8">MONOLITH A [-3.6, 0, -2.8]</text>
+    <text x="985" y="192" font-size="13" fill="#94A3B8">MONOLITH B [3.6, 0, -2.8]</text>
+    <text x="990" y="742" font-size="14" fill="#00FF99">SH-01 START [6.4, 3.6, 8.2] · 42MM</text>
+    <text x="430" y="742" font-size="14" fill="#00FF99">SH-01 END [-5.2, 3.1, 7.6]</text>
+  </g>
+</svg>

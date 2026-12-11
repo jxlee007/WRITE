@@ -10,5 +10,9 @@
     "lint": "npm run lint --workspace=story-wiki/app",
     "preview": "npm run preview --workspace=story-wiki/app",
     "test": "npm run test --workspace=story-wiki/app"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0"
   }
 }

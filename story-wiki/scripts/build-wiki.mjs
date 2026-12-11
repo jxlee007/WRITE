@@ -12,10 +12,13 @@ const WIKI_DIR = path.resolve(__dirname, '../content');
 const OUTPUT   = path.resolve(__dirname, '../app/src/data/wiki-generated.ts');
 const ASSETS_SRC = path.resolve(__dirname, '../../assets');
 const ASSETS_DST = path.resolve(__dirname, '../app/public/assets');
+const CT_SRC = path.resolve(__dirname, '../../ct');
+const CT_DST = path.resolve(__dirname, '../app/public/ct');
+const TASK_SRC = path.resolve(__dirname, '../../TASK.md');
 
 const syncedAssets = [];
 
-function copyFolderSync(from, to, relPrefix = '') {
+function copyFolderSync(from, to, relPrefix = '', collectAssets = false) {
   if (!fs.existsSync(from)) return;
   if (!fs.existsSync(to)) {
     fs.mkdirSync(to, { recursive: true });
@@ -27,16 +30,27 @@ function copyFolderSync(from, to, relPrefix = '') {
     const toPath = path.join(to, entry.name);
     const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      copyFolderSync(fromPath, toPath, relPath);
+      copyFolderSync(fromPath, toPath, relPath, collectAssets);
     } else {
       fs.copyFileSync(fromPath, toPath);
-      syncedAssets.push(relPath);
+      if (collectAssets) {
+        syncedAssets.push(relPath);
+      }
     }
   }
 }
 
 console.log('Syncing assets from root to app/public/assets...');
-copyFolderSync(ASSETS_SRC, ASSETS_DST);
+copyFolderSync(ASSETS_SRC, ASSETS_DST, '', true);
+
+if (fs.existsSync(CT_SRC)) {
+  console.log('Syncing ct/ visual workspace to app/public/ct...');
+  copyFolderSync(CT_SRC, CT_DST, '', false);
+}
+if (fs.existsSync(TASK_SRC)) {
+  fs.mkdirSync(CT_DST, { recursive: true });
+  fs.copyFileSync(TASK_SRC, path.join(CT_DST, 'TASK.md'));
+}
 
 
 function slugify(s) {

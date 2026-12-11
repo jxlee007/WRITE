@@ -4,6 +4,7 @@ import { WikiRenderer } from '@/components/wiki/WikiRenderer';
 import { TableOfContents, MobileTableOfContents } from '@/components/wiki/TableOfContents';
 import { SpyDossierPortalCard } from '@/components/dossier/SpyDossierPortalCard';
 import { CivilPortalCard } from '@/components/civil/CivilPortalCard';
+import { StoryStudioEmbed } from '@/components/studio/StoryStudioEmbed';
 import { ArrowLeft } from 'lucide-react';
 
 export default function WikiPage() {
@@ -67,6 +68,7 @@ export default function WikiPage() {
 
           {page.slug === '007-spy' && <SpyDossierPortalCard variant="wiki" />}
           {page.slug === 'civil-ser-vant' && <CivilPortalCard variant="wiki" />}
+          <StoryStudioEmbed storySlug={page.slug} storyTitle={page.title} />
 
           <MobileTableOfContents content={page.content} />
 

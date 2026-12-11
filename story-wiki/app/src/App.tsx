@@ -13,6 +13,7 @@ import DossierPage from "./pages/DossierPage";
 import DossierCasePage from "./pages/DossierCasePage";
 import DossierCharacterPage from "./pages/DossierCharacterPage";
 import CivilPage from "./pages/CivilPage";
+import StudioPage from "./pages/StudioPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route element={<WikiLayout />}>
             <Route path="/" element={<Index />} />
             <Route path="/wiki/:slug" element={<WikiPage />} />
+            <Route path="/studio" element={<StudioPage />} />
             <Route path="/dossier" element={<DossierPage />} />
             <Route path="/dossier/case/:id" element={<DossierCasePage />} />
             <Route path="/dossier/character/:id" element={<DossierCharacterPage />} />
