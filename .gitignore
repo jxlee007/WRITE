@@ -5,6 +5,7 @@
 # Large files and binaries
 *.zip
 *.mp4
+!ct/renders/*.mp4
 *.mov
 *.iso
 *.dmg

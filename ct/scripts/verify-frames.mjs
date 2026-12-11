@@ -13,10 +13,12 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { execFileSync, spawn } from 'child_process';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
+const APP_DIR = path.resolve(REPO_ROOT, 'story-wiki/app');
 const CT_DIR = path.resolve(REPO_ROOT, 'ct');
 const RENDERS_DIR = path.resolve(CT_DIR, 'renders');
 const MANIFEST_PATH = path.resolve(CT_DIR, 'manifest.json');
@@ -40,8 +42,96 @@ async function loadPlaywright() {
   try {
     return await import('playwright');
   } catch {
-    return await import('@playwright/test');
+    try {
+      return await import('@playwright/test');
+    } catch {
+      const localPlaywrightPath = path.resolve(
+        REPO_ROOT,
+        'story-wiki/app/node_modules/@playwright/test/index.mjs',
+      );
+      return await import(pathToFileURL(localPlaywrightPath).href);
+    }
   }
+}
+
+async function isUrlReachable(targetUrl) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2000);
+  try {
+    const res = await fetch(targetUrl, { signal: controller.signal });
+    await res.arrayBuffer().catch(() => {});
+    return res.status < 500;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function killProcessTree(proc) {
+  if (!proc || !proc.pid) return;
+  try {
+    if (process.platform === 'win32') {
+      execFileSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], {
+        stdio: 'ignore',
+      });
+    } else {
+      proc.kill('SIGTERM');
+    }
+  } catch {
+    // Process may have already exited
+  }
+}
+
+async function ensureDevServer(baseUrl) {
+  if (await isUrlReachable(baseUrl)) {
+    return null;
+  }
+
+  console.log(
+    `[verify-frames] ${baseUrl} unreachable; starting Vite dev server in story-wiki/app...`,
+  );
+  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const serverProc = spawn(npmCmd, ['run', 'dev'], {
+    cwd: APP_DIR,
+    shell: process.platform === 'win32',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  const recentLogs = [];
+  const appendLog = (chunk) => {
+    const lines = chunk.toString('utf-8').split(/\r?\n/).filter(Boolean);
+    recentLogs.push(...lines);
+    if (recentLogs.length > 30) recentLogs.splice(0, recentLogs.length - 30);
+  };
+  serverProc.stdout?.on('data', appendLog);
+  serverProc.stderr?.on('data', appendLog);
+
+  let exited = false;
+  let exitCode = null;
+  serverProc.once('exit', (code) => {
+    exited = true;
+    exitCode = code;
+  });
+
+  const deadline = Date.now() + 25000;
+  while (Date.now() < deadline) {
+    if (exited) {
+      throw new Error(
+        `Dev server exited early (code ${exitCode}). Recent logs:\n${recentLogs.join('\n')}`,
+      );
+    }
+    if (await isUrlReachable(baseUrl)) {
+      console.log(`[verify-frames] Dev server ready at ${baseUrl}`);
+      return serverProc;
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+
+  killProcessTree(serverProc);
+  throw new Error(
+    `Timed out after 25s waiting for ${baseUrl} to respond. Recent logs:\n${recentLogs.join('\n')}`,
+  );
 }
 
 async function main() {
@@ -51,14 +141,30 @@ async function main() {
   const baseUrl = url.replace(/\/+$/, '');
   const targetUrl = `${baseUrl}/studio?tab=stage&scene=${encodeURIComponent(scene)}`;
 
-  console.log(`[verify-frames] Connecting to ${targetUrl}`);
-  const browser = await chromium.launch({
-    headless: true,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'],
-  });
+  let devServer = null;
+  let browser = null;
 
   try {
+    devServer = await ensureDevServer(baseUrl);
+
+    console.log(`[verify-frames] Connecting to ${targetUrl}`);
+    browser = await chromium.launch({
+      headless: true,
+      args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'],
+    });
+
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        console.error(`[verify-frames][browser console.error] ${msg.text()}`);
+      }
+    });
+    page.on('pageerror', (err) => {
+      console.error(
+        `[verify-frames][browser pageerror] ${err instanceof Error ? err.stack || err.message : String(err)}`,
+      );
+    });
+
     await page.goto(targetUrl, { waitUntil: 'networkidle', timeout: 30000 });
 
     // Wait for HyperFrames / Storypedia Studio runtime bridge to report ready
@@ -125,7 +231,13 @@ async function main() {
       console.log(`[verify-frames] Registered ${entryId} in ct/manifest.json`);
     }
   } finally {
-    await browser.close();
+    if (browser) {
+      await browser.close();
+    }
+    if (devServer) {
+      console.log('[verify-frames] Stopping spawned dev server...');
+      killProcessTree(devServer);
+    }
   }
 }
 
