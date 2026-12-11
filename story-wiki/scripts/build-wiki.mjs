@@ -13,7 +13,9 @@ const OUTPUT   = path.resolve(__dirname, '../app/src/data/wiki-generated.ts');
 const ASSETS_SRC = path.resolve(__dirname, '../../assets');
 const ASSETS_DST = path.resolve(__dirname, '../app/public/assets');
 
-function copyFolderSync(from, to) {
+const syncedAssets = [];
+
+function copyFolderSync(from, to, relPrefix = '') {
   if (!fs.existsSync(from)) return;
   if (!fs.existsSync(to)) {
     fs.mkdirSync(to, { recursive: true });
@@ -23,10 +25,12 @@ function copyFolderSync(from, to) {
     if (entry.isDirectory() && entry.name === 'archive') continue;
     const fromPath = path.join(from, entry.name);
     const toPath = path.join(to, entry.name);
+    const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      copyFolderSync(fromPath, toPath);
+      copyFolderSync(fromPath, toPath, relPath);
     } else {
       fs.copyFileSync(fromPath, toPath);
+      syncedAssets.push(relPath);
     }
   }
 }
@@ -214,6 +218,8 @@ export const categoryIcons: Record<PageCategory, string> = {
 };
 
 export const wikiPages: WikiPage[] = ${JSON.stringify(pages, null, 2)} as WikiPage[];
+
+export const availableAssets = new Set<string>(${JSON.stringify(syncedAssets)});
 
 export const pagesBySlug = new Map(wikiPages.map(p => [p.slug, p]));
 export const pagesByCategory = wikiPages.reduce<Record<PageCategory, WikiPage[]>>((acc, page) => {

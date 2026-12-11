@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Civil Ser-vant"
-version: 3.2
-last-modified: 2026-12-08
+version: 3.6
+last-modified: 2026-12-11
 ---
 
 # Civil Ser-vant
@@ -119,7 +119,9 @@ The pilot episode introduces the Mesh's Decree mechanics and enforcement apparat
 ## Knowledge Base, GVD & Interactive Hub
 * [[CIVIL-Knowledge-Base]] — Complete 14-chapter canonical bible (`Year -40` through `Act III`, Illusion State, `4` Branching Endings, `3` Post-Credits Epilogues, and `10`-term Glossary).
 * [[Game-Vision-Document]] — Open-world India cyberpunk action RPG GVD (mag-line surfing, Compliance/Defiance, Zap Gates, Harbor-Grid MVP).
-* Interactive prototype archive & media: `assets/civil/` (`.webp` panels, `character.webp`, `craze.webp`, `.webm` clip; retired Vite prototype archived under `assets/civil/archive/`).
+* [[Kardashev-Scale-Reference]] — Cosmological energy & complexity benchmark (`Type 0.72–1.0` planetary threshold, `Type 1.5` interplanetary horizon, and Barrow's microdimensional scale mapped to **The Mesh**, `refine-civil`, Quantum Firmware, and the `4` endings).
+* [[Mars-Origin-And-Open-Weights-Climax]] — Recorded expansion brainstorm: Earth fusion facility + Mars Upstack/Downstack extradition, blind Handler clones co-evolving neural nanotech, protagonist rename (`Livik Tnavres`), multi-emotion AI thread glitch (`Civil Net`), open-weights hard-drive containment + self-contained fusion-threshold chase, `26`-department `AAA–ZZZ` containment swarm, `CIVILNET`'s Neural Firmware training genesis, and the Vision of Lord Vishnu transcendence end.
+* Interactive prototype archive & media: `assets/civil/` (`.webp` panels, `character.webp`, `craze.webp`, `.webm` clip, plus `11` deduplicated cosmic/fusion/Mars/Vishnu concept plates in `assets/civil/concepts/`; retired Vite prototype archived under `assets/civil/archive/`).
 
 ---
 

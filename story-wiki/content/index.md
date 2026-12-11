@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "index"
-version: 1.33
-last-modified: 2026-12-08
+version: 1.36
+last-modified: 2026-12-11
 ---
 
 # Story Wiki — Index
@@ -38,7 +38,7 @@ last-modified: 2026-12-08
 
 | Page | Genre | Format | Status | Excitement |
 |------|-------|--------|--------|------------|
-| [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) *(+ [KB](stories/anime-series/Civil-Ser-vant/ideas/CIVIL-Knowledge-Base.md), [GVD](stories/anime-series/Civil-Ser-vant/ideas/Game-Vision-Document.md))* | Sci-Fi / Cyberpunk / Thriller | Web Series, Anime | In Work | 🔥 High |
+| [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) *(+ [KB](stories/anime-series/Civil-Ser-vant/ideas/CIVIL-Knowledge-Base.md), [GVD](stories/anime-series/Civil-Ser-vant/ideas/Game-Vision-Document.md), [Scale](stories/anime-series/Civil-Ser-vant/ideas/Kardashev-Scale-Reference.md), [Mars & Climax](stories/anime-series/Civil-Ser-vant/ideas/Mars-Origin-And-Open-Weights-Climax.md))* | Sci-Fi / Cyberpunk / Thriller | Web Series, Anime | In Work | 🔥 High |
 | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) | Action / Sci-Fi / Thriller | Film, Web Series | In Work | 🔥 High |
 
 ---
@@ -196,6 +196,8 @@ last-modified: 2026-12-08
 | Raw Idea | Category | Seed Date | Status | Linked Wiki Page |
 |----------|----------|-----------|--------|------------------|
 | [Civil Ser-vant](../../raw-sources/ideas/anime-series/Civil-Ser-vant.md) | `anime-series` | 2023-06-20 *(+2025-07-06)* | Ingested (extra seeds: Sir C, Gunner, Loo, vision trade-off) | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md) |
+| [Civil Ser-vant — Earth Origin & Climax Seed](../../raw-sources/ideas/anime-series/Civil-Ser-vant-Mars-Earth-Climax-Seed.md) | `anime-series` | 2026-12-11 | Recorded Seed (Mars extradition, Handler clones, Livik Tnavres, hard-drive climax) | [Mars & Climax](stories/anime-series/Civil-Ser-vant/ideas/Mars-Origin-And-Open-Weights-Climax.md) |
+| [Civil Ser-vant — 26 Triplet Depts & Vishnu Finale](../../raw-sources/ideas/anime-series/Civil-Ser-vant-Triplets-And-Vishnu-Finale-Seed.md) | `anime-series` | 2026-12-11 | Recorded Seed (`AAA–ZZZ` 26 containment departments, Neural Firmware genesis, Lord Vishnu end) | [Mars & Climax](stories/anime-series/Civil-Ser-vant/ideas/Mars-Origin-And-Open-Weights-Climax.md) |
 | [Cyberpunk: Haunting Spirits](../../raw-sources/ideas/anime-series/Cyberpunk-Haunting-Spirits.md) | `anime-series` | 2025-08-17 | Ingested | [Cyberpunk Haunting Spirits](stories/anime-series/Civil-Ser-vant/ideas/Cyberpunk-Haunting-Spirits.md) |
 | [Grandmasters Watching Hiraku](../../raw-sources/ideas/anime-series/Grandmasters-Watching-Hiraku.md) | `anime-series` | 2023-09-18 | Ingested (stub + `.webm` clip observed) | [Grandmasters Watching Hiraku](stories/anime-series/Lvl-3-Power/ideas/Grandmasters-Watching-Hiraku.md) |
 | [Lvl 3 Power](../../raw-sources/ideas/anime-series/Lvl-3-Power.md) | `anime-series` | 2023-09-23 | Ingested (master roster + 6 YT links + `assets/lvl3/`) | [Lvl 3 Power](stories/anime-series/Lvl-3-Power/index.md) |
@@ -237,9 +239,10 @@ last-modified: 2026-12-08
 | [The Good Sleeper](../../raw-sources/ideas/speculative/The-Good-Sleeper.md) | `speculative` | — | 🆕 Pending Ingest | — |
 | [When I Was Left at Pluto](../../raw-sources/ideas/speculative/When-I-Was-Left-at-Pluto.md) | `speculative` | 2025-08-23 | 🆕 Pending Ingest (title seed) | — |
 | [Black Box: 12 AGI Futures](../../raw-sources/ideas/story-material/Black-Box-12-AGI-Futures.md) | `story-material` | — | 🆕 Pending Integration | [Civil Ser-vant](stories/anime-series/Civil-Ser-vant/index.md), [Heuristic](stories/speculative/Heuristic/index.md) |
+| [Kardashev Scale & Civilization Tiers](../../raw-sources/ideas/story-material/Kardashev-Scale-Civilization-Tiers.md) | `story-material` | 2026-12-11 | Ingested (Type I–1.5 & Barrow axis) | [Kardashev Scale](stories/anime-series/Civil-Ser-vant/ideas/Kardashev-Scale-Reference.md) |
 | [Come & Go — Soundtrack Ref](../../raw-sources/ideas/story-material/ODD-SEVEN-Come-And-Go-Inspiration.md) | `story-material` | — | Linked Reference | [ODD SEVEN](stories/anime-series/ODD-SEVEN/index.md) |
 | [Shoshinsha: Realm of Shads](../../raw-sources/ideas/world/Shoshinsha-Realm-of-Shads.md) | `world` | 2022-06-22 | Ingested | [Realm of Shads](world/Realm-of-Shads.md) |
 
 ---
 
-*Last updated: 2026-12-08 | Wiki v1.33 | Total wiki pages: 164 | Raw idea files: 44*
+*Last updated: 2026-12-11 | Wiki v1.36 | Total wiki pages: 168 | Raw idea files: 47*

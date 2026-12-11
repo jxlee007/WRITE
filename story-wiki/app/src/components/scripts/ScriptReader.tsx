@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Check, Copy } from 'lucide-react';
+import { resolveWikiAssetUrl } from '@/lib/assetUrl';
 import type { Script } from '@/data/scripts';
 
 interface Props {
@@ -204,17 +205,7 @@ export function ScriptReader({ script }: Props) {
               </div>
             ),
             img: ({ src, alt }) => {
-              let resolvedSrc = src || '';
-              if (resolvedSrc.includes('assets/')) {
-                const parts = resolvedSrc.split('assets/');
-                let filename = parts[parts.length - 1];
-                filename = filename.replace(/\.(png|jpg|jpeg)$/i, '.webp');
-                
-                const base = import.meta.env.BASE_URL || '/';
-                const cleanBase = base.startsWith('/') ? base : '/' + base;
-                const finalBase = cleanBase.endsWith('/') ? cleanBase : cleanBase + '/';
-                resolvedSrc = `${window.location.origin}${finalBase}assets/${filename}`;
-              }
+              const resolvedSrc = resolveWikiAssetUrl(src);
 
               let width = 'auto';
               let alignClass = '';

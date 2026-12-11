@@ -8,6 +8,7 @@ import { MobileScriptDrawer, ScriptSidebar } from '@/components/scripts/ScriptSi
 import { ScriptReader } from '@/components/scripts/ScriptReader';
 import ScriptsLayout from '@/layouts/ScriptsLayout';
 import { scriptsBySlug } from '@/data/scripts';
+import { resolveWikiAssetUrl } from '@/lib/assetUrl';
 import Index from '@/pages/Index';
 import WikiPage from '@/pages/WikiPage';
 import ScriptPage from '@/pages/ScriptPage';
@@ -318,5 +319,34 @@ describe('Responsive UI layout and typography helpers', () => {
         Object.defineProperty(navigator, 'clipboard', originalDescriptor);
       }
     }
+  });
+
+  it('resolves uploaded jpg concept plates natively while preserving legacy webp fallback', () => {
+    const conceptUrl = resolveWikiAssetUrl(
+      '../../../../../../assets/civil/concepts/earth-fusion-mars-shell-transition.jpg',
+    );
+    expect(conceptUrl).toContain('assets/civil/concepts/earth-fusion-mars-shell-transition.jpg');
+    expect(conceptUrl).not.toContain('.webp');
+
+    const legacyUrl = resolveWikiAssetUrl('../../../../../../assets/civil/ref.jpg');
+    expect(legacyUrl).toContain('assets/civil/ref.webp');
+
+    act(() => {
+      root.render(
+        <MemoryRouter
+          key="concept-image-render"
+          initialEntries={['/']}
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
+          <WikiRenderer
+            content="![Earth Fusion & Mars Hex Shell | 640px | center](../../../../../../assets/civil/concepts/earth-fusion-mars-shell-transition.jpg)"
+          />
+        </MemoryRouter>,
+      );
+    });
+
+    const img = container.querySelector('img');
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute('src')).toContain('assets/civil/concepts/earth-fusion-mars-shell-transition.jpg');
   });
 });

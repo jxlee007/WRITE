@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "log"
-version: 1.34
-last-modified: 2026-12-09
+version: 1.40
+last-modified: 2026-12-11
 ---
 
 # Story Wiki — Operations Log
@@ -507,3 +507,67 @@ last-modified: 2026-12-09
 - Standardized `version: 1.0` and `last-modified: 2026-12-09` across 64 unversioned legacy infra files plus `Daishi-Runners/ideas/story-dev-tracker.md`, repaired `Universal-Saga` relative Markdown links, fixed `Civil-Ser-vant/ideas/CIVIL-Spirits-consolidated-context.md` (`v1.0 → v1.1`) single-H1 compliance, fixed `Lvl-3-Power/ideas/refine.md` (`v3.7 → v3.8`) H1 heading, and synced `Civil-Ser-vant/prose/teaser-the-faultline.md` (`v1.0 → v1.1`, `index.md: 3.1 → 3.2`).
 - Created `stories/movies/The-Sword-Fallen-for-a-Heart/ideas/sword-fallen-canon-decisions.md` (`v1.0`, linked from `index.md` `v1.0 → v1.1`) and `stories/movies/Universal-Saga/ideas/universal-saga-canon-decisions.md` (`v1.0`).
 - Scaffolded missing `prose/_outline.md` (16 stories) and `prose/_changes.md` (15 stories), bumping `log.md` `v1.33 → v1.34`.
+
+---
+
+## [2026-12-11] ingest | Kardashev Scale Reference (Civil Ser-vant)
+
+**Action:** Recorded the user's Kardashev Scale research note (`Type 0.72–0.73`, `Type I` planetary mastery, `Type 1.5` interplanetary / partial Dyson swarm / beamed energy / terraforming / off-world industry, `Type II–V`, and John Barrow's microdimensional scale) in reference to `Civil Ser-vant`.
+
+**Versioning & catalog updates:**
+- Archived raw note in `raw-sources/ideas/story-material/Kardashev-Scale-Civilization-Tiers.md` (`v1.0`, `2026-12-11`).
+- Created `stories/anime-series/Civil-Ser-vant/ideas/Kardashev-Scale-Reference.md` (`v1.0`), linking **The Mesh (`Kernel: CIVILNET`)**, `ideas/refine-civil.md`, Quantum Firmware, and the 4 endings to planetary/interplanetary energy and microdimensional scales.
+- Bumped `Civil-Ser-vant/index.md` (`v3.2 → v3.3`), `Civil-Ser-vant/prose/_changes.md` (`v2.2 → v2.3`), `Civil-Ser-vant/prose/_outline.md` (`v1.0 → v1.1`), and ran `PROSE-SYNC` on `draft-scene-001-gaps-in-the-rhythm.md` (`v1.6 → v1.7`) and `teaser-the-faultline.md` (`v1.1 → v1.2`).
+- Bumped `story-wiki/content/index.md` (`v1.33 → v1.34`) and `log.md` (`v1.34 → v1.35`).
+
+---
+
+## [2026-12-11] ingest | Civil Ser-vant Earth Origin, Mars Extradition & Open-Weights Climax
+
+**Action:** Recorded the user's raw story-expansion brainstorm for `Civil Ser-vant` covering Earth's fusion-facility transformation, Mars relocation & extradition opening, blind Handler clone chain + nanotech co-evolution, `Livik Tnavres` rename, AI multi-emotion thread glitch (`Civil Net`), and post-climax open-weights hard-drive containment + collapsing Earth chase.
+
+**Versioning & catalog updates:**
+- Archived verbatim notes in `raw-sources/ideas/anime-series/Civil-Ser-vant-Mars-Earth-Climax-Seed.md` (`v1.0`, `2026-12-11`).
+- Created structured pointer sheet `stories/anime-series/Civil-Ser-vant/ideas/Mars-Origin-And-Open-Weights-Climax.md` (`v1.0`).
+- Bumped `Civil-Ser-vant/index.md` (`v3.3 → v3.4`), `Civil-Ser-vant/prose/_changes.md` (`v2.3 → v2.4`), `Civil-Ser-vant/prose/_outline.md` (`v1.1 → v1.2`), and synced `draft-scene-001-gaps-in-the-rhythm.md` (`v1.7 → v1.8`) and `teaser-the-faultline.md` (`v1.2 → v1.3`).
+- Bumped `story-wiki/content/index.md` (`v1.34 → v1.35`, `168` wiki pages / `46` raw idea files) and `log.md` (`v1.35 → v1.36`).
+
+---
+
+## [2026-12-11] infra-update | Civil Ser-vant Earth Fusion Shutdown Clarification
+
+**Action:** Updated `stories/anime-series/Civil-Ser-vant/ideas/Mars-Origin-And-Open-Weights-Climax.md` (`v1.0 → v1.1`) with the user's clarification of the Earth fusion facility shutdown mechanics: main AI collapse leaves no active backup running; self-containment preserves a short window before unsustained fusion reaches a threshold and collapses inward within its own shield (wasting infrastructure), keeping the finale chase focused purely on origin-document retrieval.
+
+**Versioning & log updates:**
+- Bumped `Mars-Origin-And-Open-Weights-Climax.md` (`v1.0 → v1.1`), `Civil-Ser-vant/prose/_changes.md` (`v2.4 → v2.5`), and `story-wiki/content/log.md` (`v1.36 → v1.37`).
+
+---
+
+## [2026-12-11] ingest | Civil Ser-vant 26 Triplet Departments & Vishnu Transcendence Finale
+
+**Action:** Recorded additional worldbuilding & ending notes for `Civil Ser-vant` covering the 26 English-alphabet Triplet containment departments (`AAA`–`ZZZ`), `CIVILNET`'s origin as the data/infrastructure catalyst to train & complete Neural Firmware at max brain capacity, chaos-to-peace resolution, and merging into the **Vision of Lord Vishnu** transcendence end.
+
+**Versioning & catalog updates:**
+- Archived raw brainstorm in `raw-sources/ideas/anime-series/Civil-Ser-vant-Triplets-And-Vishnu-Finale-Seed.md` (`v1.0`, `2026-12-11`).
+- Expanded `ideas/Mars-Origin-And-Open-Weights-Climax.md` (`v1.1 → v1.2`, Pointers #20–#24).
+- Bumped `Civil-Ser-vant/index.md` (`v3.4 → v3.5`), `prose/_changes.md` (`v2.5 → v2.6`), `prose/_outline.md` (`v1.2 → v1.3`), and synced `draft-scene-001-gaps-in-the-rhythm.md` (`v1.8 → v1.9`) and `teaser-the-faultline.md` (`v1.3 → v1.4`).
+- Bumped root `story-wiki/content/index.md` (`v1.35 → v1.36`, `168` wiki pages / `47` raw idea files) and `log.md` (`v1.37 → v1.38`).
+
+---
+
+## [2026-12-11] assets | Civil Ser-vant Concept Artwork Suite & Asset Resolver
+
+**Action:** Saved `11` unique concept renders (deduplicated from `13` uploads) into `assets/civil/concepts/` covering the self-contained Earth fusion complex, hex-shelled Mars colony, Type `1.5` partial Dyson swarm, CMB sphere, cosmic-web neural sphere, and `7` Lord Vishnu / Brahma / Lakshmi transcendence finale variants.
+
+**Technical & versioning updates:**
+- Updated `story-wiki/scripts/build-wiki.mjs` to emit `availableAssets` in `wiki-generated.ts`, and added `story-wiki/app/src/lib/assetUrl.ts` shared by `WikiRenderer.tsx` and `ScriptReader.tsx` so `.jpg`/`.png` concept files load natively while legacy `.jpg` → `.webp` references continue resolving.
+- Embedded visual plates and full artwork inventory in `ideas/Mars-Origin-And-Open-Weights-Climax.md` (`v1.2 → v1.3`) and `ideas/Kardashev-Scale-Reference.md` (`v1.0 → v1.1`), and updated `Civil-Ser-vant/index.md` (`v3.5 → v3.6`), `prose/_changes.md` (`v2.6 → v2.7`), `prose/_outline.md` (`v1.3 → v1.4`), `draft-scene-001-gaps-in-the-rhythm.md` (`v1.9 → v1.10`), `teaser-the-faultline.md` (`v1.4 → v1.5`), and `log.md` (`v1.38 → v1.39`).
+
+---
+
+## [2026-12-11] infra-update | Clarify Universe-Bubble-as-Atom Concept Plate in Vishnu Finale
+
+**Action:** Renamed `cosmic-web-neural-pod.jpg` → `cosmic-web-universe-atom.jpg` in `assets/civil/concepts/`, moved it from Handler pod notes to Section 7 (`Vision of Lord Vishnu Finale`) in `Mars-Origin-And-Open-Weights-Climax.md` (`v1.3 → v1.4`), and linked it to Barrow micro-macro scale convergence in `Kardashev-Scale-Reference.md` (`v1.1 → v1.2`).
+
+**Versioning & log updates:**
+- Bumped `Mars-Origin-And-Open-Weights-Climax.md` (`v1.3 → v1.4`), `Kardashev-Scale-Reference.md` (`v1.1 → v1.2`), `Civil-Ser-vant/prose/_changes.md` (`v2.7 → v2.8`), and `story-wiki/content/log.md` (`v1.39 → v1.40`).

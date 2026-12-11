@@ -4,6 +4,7 @@ import remarkBreaks from 'remark-breaks';
 import { Link } from 'react-router-dom';
 import { pagesBySlug } from '@/data/wiki-generated';
 import { scripts } from '@/data/scripts';
+import { resolveWikiAssetUrl } from '@/lib/assetUrl';
 import type { ReactNode } from 'react';
 
 function processWikiLinks(content: string): string {
@@ -80,17 +81,7 @@ export function WikiRenderer({ content }: { content: string }) {
             return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
           },
           img: ({ src, alt }) => {
-            let resolvedSrc = src || '';
-            if (resolvedSrc.includes('assets/')) {
-              const parts = resolvedSrc.split('assets/');
-              let filename = parts[parts.length - 1];
-              filename = filename.replace(/\.(png|jpg|jpeg)$/i, '.webp');
-              
-              const base = import.meta.env.BASE_URL || '/';
-              const cleanBase = base.startsWith('/') ? base : '/' + base;
-              const finalBase = cleanBase.endsWith('/') ? cleanBase : cleanBase + '/';
-              resolvedSrc = `${window.location.origin}${finalBase}assets/${filename}`;
-            }
+            const resolvedSrc = resolveWikiAssetUrl(src);
 
             let width = 'auto';
             let alignClass = '';

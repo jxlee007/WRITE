@@ -1,13 +1,13 @@
 ---
 scene: 001
 title: "Gaps in the Rhythm"
-version: 1.6
-last-modified: 2026-12-08
+version: 1.10
+last-modified: 2026-12-11
 status: draft
 story: Civil-Ser-vant
 characters: ["The Awakened", "Craze"]
 infra-baseline:
-  "index.md": 3.2
+  "index.md": 3.6
   "characters/The-Awakened.md": 1.0
   "characters/Craze.md": 1.0
   "characters/EXPECT-0.md": 1.1
