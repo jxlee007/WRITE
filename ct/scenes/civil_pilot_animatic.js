@@ -34,10 +34,10 @@ export const SHOTS = [
     fov: 38,
     movement: 'Low-angle pan right + upward tilt',
     beatSummary: 'The Awakened exits the rusted service door onto the mag-line platform, shielding eyes from Upstack scale.',
-    camStart: [-13.2, 1.05, 5.2],
-    camEnd: [-8.6, 1.45, 5.6],
-    targetStart: [-10.8, 1.35, 1.2],
-    targetEnd: [-8.0, 1.8, 0.5],
+    camStart: [-10.8, 1.15, 5.2],
+    camEnd: [-7.4, 1.48, 5.4],
+    targetStart: [-11.3, 1.35, 1.2],
+    targetEnd: [-8.2, 1.75, 0.5],
   },
   {
     id: 'SH-02',
@@ -96,13 +96,13 @@ export const SHOTS = [
     title: 'Eye Contact & The Nod',
     startSec: 13.5,
     endSec: 16.0,
-    fov: 32,
+    fov: 36,
     movement: 'Tight medium two-shot hold on nod',
     beatSummary: 'Both characters lock eyes; Craze delivers a subtle 5-degree nod before returning gaze to the crowd.',
-    camStart: [2.85, 1.55, -2.05],
-    camEnd: [3.15, 1.52, -1.95],
-    targetStart: [5.05, 1.28, -1.70],
-    targetEnd: [5.15, 1.28, -1.75],
+    camStart: [2.45, 1.56, -2.25],
+    camEnd: [2.75, 1.54, -2.15],
+    targetStart: [4.95, 1.34, -1.62],
+    targetEnd: [5.05, 1.34, -1.66],
   },
   {
     id: 'SH-07',
@@ -113,9 +113,9 @@ export const SHOTS = [
     movement: 'Deep-focus wide static split composition',
     beatSummary: 'Awakened reaches the foreground exit archway while Craze rises in deep background and slips into shadows.',
     camStart: [12.4, 2.15, 4.4],
-    camEnd: [12.8, 2.25, 4.9],
+    camEnd: [13.2, 2.25, 5.2],
     targetStart: [7.6, 1.4, -1.2],
-    targetEnd: [7.2, 1.45, -2.8],
+    targetEnd: [7.6, 1.45, -2.4],
   },
 ];
 
@@ -657,7 +657,7 @@ export function buildScene(THREE) {
     } else {
       // SH-07: Walks toward foreground right exit archway, glancing back once
       const p = (t - 16.0) / 2.5;
-      awakened.rig.position.set(lerp(4.4, 11.5, p), 0, lerp(-1.1, 0.2, p));
+      awakened.rig.position.set(lerp(4.4, 9.8, p), 0, lerp(-1.1, 0.35, p));
       awakened.rig.rotation.y = Math.PI / 2 - 0.12;
       applyWalkCycle(awakened, p * Math.PI * 4.5, 0.5);
       awakened.head.rotation.y = Math.sin(smoothstep(0.15, 0.65, p) * Math.PI) * 1.15;
