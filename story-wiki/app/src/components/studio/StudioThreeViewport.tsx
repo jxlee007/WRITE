@@ -68,6 +68,10 @@ export interface ContactSheetResult {
   frameCount: number;
 }
 
+export interface CaptureFrameOptions {
+  showGrid?: boolean;
+}
+
 interface StorypediaStudioBridge {
   isReady: () => boolean;
   seek: (timeSec: number) => void;
@@ -75,6 +79,10 @@ interface StorypediaStudioBridge {
   getShots: () => AnimaticShotBeat[];
   getDuration: () => number;
   captureContactSheet: () => Promise<ContactSheetResult>;
+  beginCapture: (width?: number, height?: number, options?: CaptureFrameOptions) => void;
+  captureFrame: (timeSec: number) => string;
+  endCapture: () => void;
+  renderFrameAt: (timeSec: number, width?: number, height?: number, options?: CaptureFrameOptions) => string;
 }
 
 declare global {
@@ -246,6 +254,20 @@ export function StudioThreeViewport({
   stateRef.current.activeTitle = activeEntry?.title || 'Storypedia 3D Stage';
 
   const pendingRequestRef = useRef<StudioThreeViewportProps['externalCameraRequest']>(null);
+
+  const captureStateRef = useRef<{
+    size: THREE.Vector2;
+    pixelRatio: number;
+    aspect: number;
+    position: THREE.Vector3;
+    target: THREE.Vector3;
+    fov: number;
+    gridVisible: boolean;
+    axesVisible: boolean;
+    isPlaying: boolean;
+    followCameraPath: boolean;
+    progress: number;
+  } | null>(null);
 
   const sceneRuntimeRef = useRef<{
     scene: THREE.Scene | null;
@@ -631,6 +653,132 @@ export function StudioThreeViewport({
     };
   }, []);
 
+  const beginCapture = useCallback((width = 1920, height = 1080, options?: CaptureFrameOptions) => {
+    const rt = sceneRuntimeRef.current;
+    if (!rt.renderer || !rt.scene || !rt.camera || !rt.controls || !rt.activeBuilt) {
+      throw new Error('3D viewport is not initialized yet');
+    }
+
+    if (!captureStateRef.current) {
+      captureStateRef.current = {
+        size: rt.renderer.getSize(new THREE.Vector2()),
+        pixelRatio: rt.renderer.getPixelRatio(),
+        aspect: rt.camera.aspect,
+        position: rt.camera.position.clone(),
+        target: rt.controls.target.clone(),
+        fov: rt.camera.fov,
+        gridVisible: rt.gridHelper?.visible ?? stateRef.current.showGrid,
+        axesVisible: rt.axesHelper?.visible ?? stateRef.current.showGrid,
+        isPlaying: stateRef.current.isPlaying,
+        followCameraPath: stateRef.current.followCameraPath,
+        progress: stateRef.current.progress,
+      };
+    }
+
+    const w = Math.max(1, Math.round(width));
+    const h = Math.max(1, Math.round(height));
+
+    rt.transitionGoal = null;
+    stateRef.current.isPlaying = false;
+    setIsPlaying(false);
+
+    rt.renderer.setPixelRatio(1);
+    rt.renderer.setSize(w, h, false);
+    rt.camera.aspect = w / h;
+    rt.camera.updateProjectionMatrix();
+
+    const showHelpers = Boolean(options?.showGrid);
+    if (rt.gridHelper) rt.gridHelper.visible = showHelpers;
+    if (rt.axesHelper) rt.axesHelper.visible = showHelpers;
+  }, []);
+
+  const captureFrame = useCallback((timeSec: number): string => {
+    const rt = sceneRuntimeRef.current;
+    if (!rt.renderer || !rt.scene || !rt.camera || !rt.controls || !rt.activeBuilt) {
+      throw new Error('3D viewport is not initialized yet');
+    }
+
+    const built = rt.activeBuilt;
+    const dur = Math.max(0.1, stateRef.current.duration);
+    const clamped = Math.max(0, Math.min(dur, timeSec));
+    const p = clamped / dur;
+
+    if (typeof built.seek === 'function') {
+      _tmpFovRef.fov = rt.camera.fov;
+      built.seek(clamped, _tmpVecA, _tmpVecB, _tmpFovRef);
+      rt.camera.position.copy(_tmpVecA);
+      rt.controls.target.copy(_tmpVecB);
+      rt.camera.fov = _tmpFovRef.fov;
+    } else {
+      built.update?.(clamped, p, 0);
+      if (built.cameraAtProgress) {
+        built.cameraAtProgress(p, _tmpVecA, _tmpVecB);
+        rt.camera.position.copy(_tmpVecA);
+        rt.controls.target.copy(_tmpVecB);
+      }
+    }
+
+    rt.camera.updateProjectionMatrix();
+    rt.controls.update();
+    rt.renderer.render(rt.scene, rt.camera);
+    return rt.renderer.domElement.toDataURL('image/png');
+  }, []);
+
+  const endCapture = useCallback(() => {
+    const saved = captureStateRef.current;
+    if (!saved) return;
+    captureStateRef.current = null;
+
+    const rt = sceneRuntimeRef.current;
+    if (!rt.renderer || !rt.scene || !rt.camera || !rt.controls) return;
+
+    rt.renderer.setPixelRatio(saved.pixelRatio);
+    rt.renderer.setSize(saved.size.x, saved.size.y, false);
+
+    stateRef.current.progress = saved.progress;
+    stateRef.current.followCameraPath = saved.followCameraPath;
+
+    const dur = Math.max(0.1, stateRef.current.duration);
+    const restoreTime = saved.progress * dur;
+    if (rt.activeBuilt) {
+      if (typeof rt.activeBuilt.seek === 'function') {
+        rt.activeBuilt.seek(restoreTime);
+      } else {
+        rt.activeBuilt.update?.(restoreTime, saved.progress, 0);
+      }
+    }
+
+    rt.camera.aspect = saved.aspect;
+    rt.camera.position.copy(saved.position);
+    rt.controls.target.copy(saved.target);
+    rt.camera.fov = saved.fov;
+    rt.camera.updateProjectionMatrix();
+    rt.controls.update();
+
+    if (rt.gridHelper) rt.gridHelper.visible = saved.gridVisible;
+    if (rt.axesHelper) rt.axesHelper.visible = saved.axesVisible;
+
+    setProgress(saved.progress);
+    setFollowCameraPath(saved.followCameraPath);
+    stateRef.current.isPlaying = saved.isPlaying;
+    setIsPlaying(saved.isPlaying);
+
+    rt.renderer.render(rt.scene, rt.camera);
+    rt.requestRender();
+  }, []);
+
+  const renderFrameAt = useCallback(
+    (timeSec: number, width = 1920, height = 1080, options?: CaptureFrameOptions): string => {
+      beginCapture(width, height, options);
+      try {
+        return captureFrame(timeSec);
+      } finally {
+        endCapture();
+      }
+    },
+    [beginCapture, captureFrame, endCapture],
+  );
+
   const handleOpenContactSheet = useCallback(async () => {
     if (capturingSheet) return;
     setCapturingSheet(true);
@@ -729,13 +877,17 @@ export function StudioThreeViewport({
       getShots: () => stateRef.current.shots,
       getDuration: () => stateRef.current.duration,
       captureContactSheet: () => generateContactSheet(),
+      beginCapture,
+      captureFrame,
+      endCapture,
+      renderFrameAt,
     };
 
     return () => {
       window.removeEventListener('hf-seek', onHfSeek);
       delete window.__STORYPEDIA_STUDIO__;
     };
-  }, [seekToTime, applyLookMode, generateContactSheet]);
+  }, [seekToTime, applyLookMode, generateContactSheet, beginCapture, captureFrame, endCapture, renderFrameAt]);
 
   // Respond to external shot preview requests from Shot Inspector
   useEffect(() => {
@@ -924,6 +1076,10 @@ export function StudioThreeViewport({
 
     function stepAndRender() {
       if (disposed) return;
+      if (captureStateRef.current) {
+        renderBusy = false;
+        return;
+      }
       const now = performance.now();
       const dt = Math.min(0.1, (now - lastTickMs) / 1000);
       lastTickMs = now;
@@ -1014,7 +1170,7 @@ export function StudioThreeViewport({
     }
 
     function requestRender() {
-      if (disposed) return;
+      if (disposed || captureStateRef.current) return;
       if (renderBusy) {
         renderDirty = true;
         return;
@@ -1049,6 +1205,7 @@ export function StudioThreeViewport({
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
     const resizeObserver = new ResizeObserver((entries) => {
+      if (captureStateRef.current) return;
       const rect = entries[0]?.contentRect;
       if (!rect || rect.width < 10 || rect.height < 10) return;
       camera.aspect = rect.width / rect.height;
@@ -1062,6 +1219,7 @@ export function StudioThreeViewport({
 
     return () => {
       disposed = true;
+      captureStateRef.current = null;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();

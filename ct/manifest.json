@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-12-11T10:12:58.915Z",
+  "updatedAt": "2026-12-11T14:05:16.592Z",
   "defaultSceneId": "civil-pilot-animatic",
   "entries": [
     {
@@ -110,7 +110,7 @@
         "semantic"
       ],
       "notes": "Automated 21-frame Start/Mid/End visual verification contact sheet captured via Playwright CLI for Director framing critique.",
-      "updatedAt": "2026-12-11T10:12:58.915Z"
+      "updatedAt": "2026-12-11T13:55:32.744Z"
     },
     {
       "id": "civil-awakened-turnaround",
@@ -146,6 +146,24 @@
       ],
       "notes": "Orthographic front/side/back character turnaround sheet for Craze (mid-40s weathered ex-spy contractor, unkempt dark hair, worn ochre-brown tactical trench coat with brushed-gold Badge 007 on right sleeve) on dark studio grid.",
       "updatedAt": "2026-12-11T10:10:30Z"
+    },
+    {
+      "id": "civil-pilot-animatic-24fps",
+      "title": "Civil Ser-vant Pilot — Transit Hub Encounter (7 Cuts) — 24fps Blocking Animatic",
+      "type": "render",
+      "path": "renders/civil_pilot_animatic_24fps.mp4",
+      "storySlug": "civil-ser-vant",
+      "shotId": "ALL",
+      "durationSec": 18.5,
+      "resolution": "1920x1080",
+      "tags": [
+        "24fps",
+        "h264",
+        "hyperframes-seekable",
+        "blocking-animatic"
+      ],
+      "notes": "Deterministic 24fps H.264 blocking animatic (444 frames, 2.61 MB, look=semantic) rendered via headless Chromium and ffmpeg-static.",
+      "updatedAt": "2026-12-11T14:05:16.592Z"
     }
   ]
 }
