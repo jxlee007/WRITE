@@ -12,6 +12,9 @@
 
 #node
 node_modules*
+ct/dist/
+sync.ps1
+story-wiki/app/public/ct/
 
 # Story Wiki — GitHub Pages Gitignore
 _site/
