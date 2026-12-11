@@ -36,6 +36,8 @@ export default function StudioPage() {
     position: [number, number, number];
     target: [number, number, number];
     fov?: number;
+    timeSec?: number;
+    shotId?: string;
     nonce: number;
   } | null>(null);
 
@@ -98,6 +100,8 @@ export default function StudioPage() {
       position: shot.cameraStart,
       target: shot.target,
       fov: shot.fov,
+      timeSec: shot.startSec,
+      shotId: shot.id,
       nonce: Date.now(),
     });
     const next = new URLSearchParams(searchParams);
@@ -248,11 +252,11 @@ export default function StudioPage() {
                   <span>Mouse Drag · Right · Wheel</span>
                 </div>
                 <div className="flex justify-between gap-2 text-foreground/90">
-                  <span className="text-muted-foreground">Toggle Zen Mode</span>
-                  <span>Press H</span>
+                  <span className="text-muted-foreground">Toggle Controls / Play</span>
+                  <span>Press H · Space</span>
                 </div>
                 <div className="flex justify-between gap-2 text-foreground/90 tabular-nums">
-                  <span className="text-muted-foreground">Shot Duration</span>
+                  <span className="text-muted-foreground">Sequence Duration</span>
                   <span>{activeSceneEntry.durationSec ?? 6}s</span>
                 </div>
               </div>

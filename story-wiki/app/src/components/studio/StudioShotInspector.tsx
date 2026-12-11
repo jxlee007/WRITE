@@ -97,7 +97,14 @@ export function StudioShotInspector({
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-top font-mono text-xs tabular-nums text-muted-foreground whitespace-nowrap">
-                      {shot.fov}mm · {shot.durationSec}s
+                      <div>
+                        {shot.fov}° · {shot.durationSec}s
+                      </div>
+                      {typeof shot.startSec === 'number' && typeof shot.endSec === 'number' && (
+                        <div className="text-[11px] text-primary/80 mt-0.5">
+                          {shot.startSec.toFixed(1)}s – {shot.endSec.toFixed(1)}s
+                        </div>
+                      )}
                     </td>
                     <td className="py-3.5 px-4 align-top font-mono text-xs text-muted-foreground whitespace-nowrap">
                       {shot.status.replace(/-/g, ' ')}
@@ -113,8 +120,13 @@ export function StudioShotInspector({
           <div className="rounded-lg border border-border bg-card p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-mono text-xs text-muted-foreground">
-                  {activeShot.id} · {activeShot.movement}
+                <div className="font-mono text-xs text-muted-foreground tabular-nums">
+                  {activeShot.id}
+                  {typeof activeShot.startSec === 'number' && typeof activeShot.endSec === 'number'
+                    ? ` · ${activeShot.startSec.toFixed(1)}s–${activeShot.endSec.toFixed(1)}s`
+                    : ''}
+                  {' · '}
+                  {activeShot.movement}
                 </div>
                 <h3 className="font-mono text-base font-semibold text-foreground mt-0.5">
                   {activeShot.title}
@@ -128,7 +140,7 @@ export function StudioShotInspector({
                   className="inline-flex items-center gap-1.5 rounded bg-primary px-3.5 py-2 text-xs font-mono font-semibold text-primary-foreground hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Video className="h-3.5 w-3.5" />
-                  <span>Preview Framing in 3D</span>
+                  <span>Preview Cut in 3D</span>
                 </button>
               )}
             </div>

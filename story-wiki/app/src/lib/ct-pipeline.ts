@@ -33,6 +33,8 @@ export interface CtShot {
   title: string;
   storySlug?: string | null;
   sceneId?: string | null;
+  startSec?: number;
+  endSec?: number;
   cameraStart: [number, number, number];
   cameraEnd: [number, number, number];
   target: [number, number, number];
@@ -42,6 +44,27 @@ export interface CtShot {
   blockingNotes: string;
   status: string;
   promptId?: string;
+}
+
+export interface SemanticLegendItem {
+  role: string;
+  colorHex: string;
+  label: string;
+  entity: string;
+}
+
+export interface AnimaticShotBeat {
+  id: string;
+  title: string;
+  startSec: number;
+  endSec: number;
+  fov: number;
+  movement: string;
+  beatSummary: string;
+  camStart?: [number, number, number];
+  camEnd?: [number, number, number];
+  targetStart?: [number, number, number];
+  targetEnd?: [number, number, number];
 }
 
 export interface CtShotList {
@@ -197,3 +220,13 @@ export function parsePromptsMarkdown(markdown: string): Record<string, HappyWanP
 export function formatCoordTuple(coords: [number, number, number]): string {
   return `[${coords.map((n) => Number(n).toFixed(2)).join(', ')}]`;
 }
+
+export function formatTimecode(seconds: number): string {
+  const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+  const mins = Math.floor(safe / 60);
+  const secs = safe - mins * 60;
+  const minStr = String(mins).padStart(2, '0');
+  const secStr = secs.toFixed(2).padStart(5, '0');
+  return `${minStr}:${secStr}`;
+}
+

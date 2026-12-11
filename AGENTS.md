@@ -132,11 +132,15 @@ This section governs visual pre-vis, Three.js grey-box scenes, reference sheets,
   - Updates `ct/manifest.json` after every new or updated scene (`ct/scenes/`), reference image (`ct/assets/`), or video render (`ct/renders/`) so Storypedia renders the output automatically.
   - Marks completed items `[x]` in `TASK.md` and commits with `swarm(ct): <brief summary>`.
 
-### `ct/` Workspace Contract
+### `ct/` Workspace & HyperFrames Production Contract
 
-- `TASK.md` (repo root): Single source of truth for current pipeline stage (1–5), Builder task checklist, and Director review notes.
-- `ct/manifest.json`: Live index consumed by Storypedia Studio (`/studio`) and story wiki embeds (`/wiki/:slug` via optional `storySlug`).
-- `ct/shot_list.json`: Shot-by-shot camera coordinates, FOV, durations, and blocking notes.
-- `ct/specs/prompts.md`: *HappyWan* visual and audio prompt specifications keyed by `promptId`.
-- `ct/scenes/*.js`: Self-contained Three.js scene modules exporting `buildScene(THREE, context)`.
-- `ct/assets/` & `ct/renders/`: Reference sheets and rendered video clips registered in `ct/manifest.json`.
+- **HyperFrames Engine Setup:** Install `npx skills add heygen-com/hyperframes` in the local workspace so Antigravity uses deterministic seekable timelines (`seek(timeSec)` / `hf-seek`), Three.js adapters, and FFmpeg 24fps export loops.
+- **Semantic Color-Coding Standard:** Story animatics must use articulated multi-part silhouettes with high-contrast semantic colors (`Protagonist #00E5FF`, `Threat/Drones #FF2E4C`, `Ally #FACC15`, `Hero Props #F59E0B`, `Crowd #64748B`, `Architecture #1E2532`) instead of uniform grey blocks so HappyWan reliably interprets each entity across camera cuts.
+- **Visual Verification Gate:** Before marking a Three.js scene `[x]` in `TASK.md`, the Builder must run `npm run verify:frames -- --scene <id>` to generate a Start/Mid/End keyframe contact sheet (`ct/renders/<id>_contact_sheet.png`) and register it in `ct/manifest.json` for Director framing critique.
+- **Core Files:**
+  - `TASK.md` (repo root): Single source of truth for current pipeline stage (1–5), Builder task checklist, and Director review notes.
+  - `ct/manifest.json`: Live index consumed by Storypedia Studio (`/studio`) and story wiki embeds (`/wiki/:slug` via optional `storySlug`).
+  - `ct/shot_list.json`: Beat-by-beat camera coordinates, timestamps (`startSec`/`endSec`), FOV, durations, and blocking notes.
+  - `ct/specs/prompts.md`: *HappyWan* visual and audio prompt specifications keyed by `promptId`.
+  - `ct/scenes/*.js`: Deterministic Three.js animatic modules exporting `buildScene(THREE, context)` with `seek(timeSec, outCamPos, outCamTarget, outFov)`.
+  - `ct/scripts/verify-frames.mjs`: Headless Playwright verifier generating contact sheets into `ct/renders/`.
