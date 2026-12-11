@@ -246,5 +246,8 @@ export const pagesByCategory = wikiPages.reduce<Record<PageCategory, WikiPage[]>
 }, {} as Record<PageCategory, WikiPage[]>);
 `;
 
-fs.writeFileSync(OUTPUT, out);
+const prevOut = fs.existsSync(OUTPUT) ? fs.readFileSync(OUTPUT, 'utf-8') : null;
+if (prevOut !== out) {
+  fs.writeFileSync(OUTPUT, out);
+}
 console.log(`\n✅ Generated ${pages.length} wiki pages → src/data/wiki-generated.ts`);
