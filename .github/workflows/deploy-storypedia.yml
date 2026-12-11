@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'story-wiki/**'
+      - 'ct/**'
+      - 'TASK.md'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +41,8 @@ jobs:
 
 
       - name: Build
+        env:
+          VITE_BASE_URL: /WRITE/
         run: npm run build
 
       - name: Copy index.html to 404.html for SPA routing

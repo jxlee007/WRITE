@@ -18,6 +18,8 @@ const TASK_SRC = path.resolve(__dirname, '../../TASK.md');
 
 const syncedAssets = [];
 
+const SKIP_DIRS = new Set(['archive', 'node_modules', 'dist', '.git']);
+
 function copyFolderSync(from, to, relPrefix = '', collectAssets = false) {
   if (!fs.existsSync(from)) return;
   if (!fs.existsSync(to)) {
@@ -25,7 +27,7 @@ function copyFolderSync(from, to, relPrefix = '', collectAssets = false) {
   }
   const entries = fs.readdirSync(from, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.isDirectory() && entry.name === 'archive') continue;
+    if (entry.isDirectory() && SKIP_DIRS.has(entry.name)) continue;
     const fromPath = path.join(from, entry.name);
     const toPath = path.join(to, entry.name);
     const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
@@ -43,6 +45,7 @@ function copyFolderSync(from, to, relPrefix = '', collectAssets = false) {
 console.log('Syncing assets from root to app/public/assets...');
 copyFolderSync(ASSETS_SRC, ASSETS_DST, '', true);
 
+fs.rmSync(CT_DST, { recursive: true, force: true });
 if (fs.existsSync(CT_SRC)) {
   console.log('Syncing ct/ visual workspace to app/public/ct...');
   copyFolderSync(CT_SRC, CT_DST, '', false);
