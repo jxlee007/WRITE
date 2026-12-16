@@ -18,7 +18,7 @@ const TASK_SRC = path.resolve(__dirname, '../../TASK.md');
 
 const syncedAssets = [];
 
-const SKIP_DIRS = new Set(['archive', 'node_modules', 'dist', '.git']);
+const SKIP_DIRS = new Set(['archive', 'node_modules', 'dist', '.git', 'lemo-opuscar', 'my-styles', '.venv', '__pycache__', '.cache']);
 
 function copyFolderSync(from, to, relPrefix = '', collectAssets = false) {
   if (!fs.existsSync(from)) return;

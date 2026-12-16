@@ -144,3 +144,4 @@ This section governs visual pre-vis, Three.js grey-box scenes, reference sheets,
   - `ct/specs/prompts.md`: *HappyWan* visual and audio prompt specifications keyed by `promptId`.
   - `ct/scenes/*.js`: Deterministic Three.js animatic modules exporting `buildScene(THREE, context)` with `seek(timeSec, outCamPos, outCamTarget, outFov)`.
   - `ct/scripts/verify-frames.mjs`: Headless Playwright verifier generating contact sheets into `ct/renders/`.
+  - `ct/lemo-opuscar/` & `ct/my-styles/` (governed by `ct/GEMINI.md` & `.agents/skills/lemo-opuscar/SKILL.md`): Local Lemo-Opuscar code-film toolbox (Python 3.12 `.venv`, FFmpeg 9.1 in `bin/`) and tracked custom styles (`MY-STYLES.md` routed to `a:/WRITE/ct/my-styles/`). Finished Lemo-Opuscar `.mp4` renders export to `ct/renders/` and register in `ct/manifest.json`.
